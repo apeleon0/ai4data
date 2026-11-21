@@ -1,0 +1,282 @@
+{
+ "version": "v0",
+ "modelo": "claude-haiku-5-5",
+ "fecha": "2026-11-21",
+ "metodo": "tabla completa en el prompt",
+ "exactitud": 0.133,
+ "consenso": 0.867,
+ "costo_usd_por_respuesta": 0.00444,
+ "latencia_s_por_respuesta": 12.68,
+ "corridas": [
+  {
+   "id": "P01",
+   "valor": "",
+   "verdad": 500,
+   "correcta": false,
+   "tokens_entrada": 25527,
+   "tokens_salida": 4000,
+   "segundos": 12.76
+  },
+  {
+   "id": "P01",
+   "valor": "",
+   "verdad": 500,
+   "correcta": false,
+   "tokens_entrada": 25527,
+   "tokens_salida": 4000,
+   "segundos": 11.43
+  },
+  {
+   "id": "P01",
+   "valor": "",
+   "verdad": 500,
+   "correcta": false,
+   "tokens_entrada": 25527,
+   "tokens_salida": 4000,
+   "segundos": 11.31
+  },
+  {
+   "id": "P02",
+   "valor": "",
+   "verdad": 117,
+   "correcta": false,
+   "tokens_entrada": 25526,
+   "tokens_salida": 4000,
+   "segundos": 15.78
+  },
+  {
+   "id": "P02",
+   "valor": "117",
+   "verdad": 117,
+   "correcta": true,
+   "tokens_entrada": 25526,
+   "tokens_salida": 3999,
+   "segundos": 14.93
+  },
+  {
+   "id": "P02",
+   "valor": "",
+   "verdad": 117,
+   "correcta": false,
+   "tokens_entrada": 25526,
+   "tokens_salida": 4000,
+   "segundos": 12.5
+  },
+  {
+   "id": "P03",
+   "valor": "74620.00",
+   "verdad": 74620.0,
+   "correcta": true,
+   "tokens_entrada": 25535,
+   "tokens_salida": 1880,
+   "segundos": 7.11
+  },
+  {
+   "id": "P03",
+   "valor": "74620.00",
+   "verdad": 74620.0,
+   "correcta": true,
+   "tokens_entrada": 25535,
+   "tokens_salida": 2247,
+   "segundos": 8.17
+  },
+  {
+   "id": "P03",
+   "valor": "74620.00",
+   "verdad": 74620.0,
+   "correcta": true,
+   "tokens_entrada": 25535,
+   "tokens_salida": 2668,
+   "segundos": 9.37
+  },
+  {
+   "id": "P04",
+   "valor": "",
+   "verdad": "Óptica Visión Clara",
+   "correcta": false,
+   "tokens_entrada": 25530,
+   "tokens_salida": 4000,
+   "segundos": 15.91
+  },
+  {
+   "id": "P04",
+   "valor": "",
+   "verdad": "Óptica Visión Clara",
+   "correcta": false,
+   "tokens_entrada": 25530,
+   "tokens_salida": 4000,
+   "segundos": 16.28
+  },
+  {
+   "id": "P04",
+   "valor": "149119.",
+   "verdad": "Óptica Visión Clara",
+   "correcta": false,
+   "tokens_entrada": 25530,
+   "tokens_salida": 3927,
+   "segundos": 16.7
+  },
+  {
+   "id": "P05",
+   "valor": "",
+   "verdad": 1291.67,
+   "correcta": false,
+   "tokens_entrada": 25566,
+   "tokens_salida": 4000,
+   "segundos": 12.15
+  },
+  {
+   "id": "P05",
+   "valor": "",
+   "verdad": 1291.67,
+   "correcta": false,
+   "tokens_entrada": 25566,
+   "tokens_salida": 4000,
+   "segundos": 11.87
+  },
+  {
+   "id": "P05",
+   "valor": "",
+   "verdad": 1291.67,
+   "correcta": false,
+   "tokens_entrada": 25566,
+   "tokens_salida": 4000,
+   "segundos": 11.99
+  },
+  {
+   "id": "P06",
+   "valor": "",
+   "verdad": 120,
+   "correcta": false,
+   "tokens_entrada": 25530,
+   "tokens_salida": 4000,
+   "segundos": 11.39
+  },
+  {
+   "id": "P06",
+   "valor": "",
+   "verdad": 120,
+   "correcta": false,
+   "tokens_entrada": 25530,
+   "tokens_salida": 4000,
+   "segundos": 11.67
+  },
+  {
+   "id": "P06",
+   "valor": "",
+   "verdad": 120,
+   "correcta": false,
+   "tokens_entrada": 25530,
+   "tokens_salida": 4000,
+   "segundos": 11.66
+  },
+  {
+   "id": "P07",
+   "valor": "",
+   "verdad": 28.8,
+   "correcta": false,
+   "tokens_entrada": 25544,
+   "tokens_salida": 4000,
+   "segundos": 14.95
+  },
+  {
+   "id": "P07",
+   "valor": "",
+   "verdad": 28.8,
+   "correcta": false,
+   "tokens_entrada": 25544,
+   "tokens_salida": 4000,
+   "segundos": 12.33
+  },
+  {
+   "id": "P07",
+   "valor": "",
+   "verdad": 28.8,
+   "correcta": false,
+   "tokens_entrada": 25544,
+   "tokens_salida": 4000,
+   "segundos": 12.67
+  },
+  {
+   "id": "P08",
+   "valor": "",
+   "verdad": "2026-03-09",
+   "correcta": false,
+   "tokens_entrada": 25547,
+   "tokens_salida": 4000,
+   "segundos": 12.01
+  },
+  {
+   "id": "P08",
+   "valor": "",
+   "verdad": "2026-03-09",
+   "correcta": false,
+   "tokens_entrada": 25547,
+   "tokens_salida": 4000,
+   "segundos": 11.8
+  },
+  {
+   "id": "P08",
+   "valor": "-09",
+   "verdad": "2026-03-09",
+   "correcta": false,
+   "tokens_entrada": 25547,
+   "tokens_salida": 3289,
+   "segundos": 11.07
+  },
+  {
+   "id": "P09",
+   "valor": "",
+   "verdad": 81,
+   "correcta": false,
+   "tokens_entrada": 25534,
+   "tokens_salida": 4000,
+   "segundos": 12.41
+  },
+  {
+   "id": "P09",
+   "valor": "",
+   "verdad": 81,
+   "correcta": false,
+   "tokens_entrada": 25534,
+   "tokens_salida": 4000,
+   "segundos": 11.94
+  },
+  {
+   "id": "P09",
+   "valor": "",
+   "verdad": 81,
+   "correcta": false,
+   "tokens_entrada": 25534,
+   "tokens_salida": 4000,
+   "segundos": 11.79
+  },
+  {
+   "id": "P10",
+   "valor": "",
+   "verdad": "CLI-0059",
+   "correcta": false,
+   "tokens_entrada": 25539,
+   "tokens_salida": 4000,
+   "segundos": 17.03
+  },
+  {
+   "id": "P10",
+   "valor": "-0059",
+   "verdad": "CLI-0059",
+   "correcta": false,
+   "tokens_entrada": 25539,
+   "tokens_salida": 3199,
+   "segundos": 13.74
+  },
+  {
+   "id": "P10",
+   "valor": "",
+   "verdad": "CLI-0059",
+   "correcta": false,
+   "tokens_entrada": 25539,
+   "tokens_salida": 4000,
+   "segundos": 15.7
+  }
+ ]
+}
