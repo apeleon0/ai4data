@@ -224,3 +224,5 @@ node_modules/
 .shots/
 sesiones/*/lab-marcador/marcador_v0.json
 .env
+*.csv
+!caso/*.csv

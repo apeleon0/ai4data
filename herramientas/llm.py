@@ -5,6 +5,8 @@ Solo biblioteca estándar. Se configura con un archivo .env en la raíz del repo
   LLM_BASE_URL  http://localhost:11434/v1 (Ollama) · https://api.openai.com/v1 · https://api.anthropic.com/v1
   LLM_MODEL     qwen3:1.7b · gpt-6-luna · claude-haiku-5-5 · …
   LLM_API_KEY   la llave del proveedor (Ollama no la necesita)
+Un script también puede llamar usar('openai') o usar('claude') para ir directo a ese
+proveedor con OPENAI_API_KEY o ANTHROPIC_API_KEY, sin tocar las LLM_* del .env.
 """
 import json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
@@ -24,6 +26,21 @@ _leer_env()
 BASE = os.environ.get('LLM_BASE_URL', 'http://localhost:11434/v1').rstrip('/')
 MODEL = os.environ.get('LLM_MODEL', 'qwen3:1.7b')
 KEY = os.environ.get('LLM_API_KEY', '')
+
+PROVEEDORES = {
+    'openai': ('https://api.openai.com/v1', 'gpt-6-luna', 'OPENAI_API_KEY'),
+    'claude': ('https://api.anthropic.com/v1', 'claude-haiku-5-5', 'ANTHROPIC_API_KEY'),
+}
+
+
+def usar(proveedor, modelo=None):
+    """Apunta el cliente a OpenAI o Anthropic con la llave de OPENAI_API_KEY / ANTHROPIC_API_KEY."""
+    global BASE, MODEL, KEY
+    base, modelo_def, var = PROVEEDORES[proveedor]
+    llave = os.environ.get(var, '')
+    if not llave:
+        raise SystemExit(f'Falta {var}: ponla en tu .env o en el entorno (export {var}=...)')
+    BASE, MODEL, KEY = base, modelo or modelo_def, llave
 
 
 def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000):

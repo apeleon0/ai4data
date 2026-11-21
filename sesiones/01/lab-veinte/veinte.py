@@ -2,6 +2,7 @@
 """La misma pregunta N veces: ¿cuántas respuestas distintas da el modelo?
 
 Uso (desde la raíz del repo): uv run sesiones/01/lab-veinte/veinte.py [--n 20] [--temperatura 0] [--esquema] [--filas 50]
+                                    [--openai | --claude] [--modelo M]
 
 Mete las primeras --filas transacciones del caso en el prompt y pregunta el ticket
 promedio de los pagos con tarjeta. La pregunta es ambigua a propósito (¿tarjeta es
@@ -29,7 +30,15 @@ ap.add_argument('--n', type=int, default=20)
 ap.add_argument('--temperatura', type=float, default=None)
 ap.add_argument('--esquema', action='store_true')
 ap.add_argument('--filas', type=int, default=50)
+prov = ap.add_mutually_exclusive_group()
+prov.add_argument('--openai', action='store_true', help='usa la API de OpenAI con OPENAI_API_KEY')
+prov.add_argument('--claude', action='store_true', help='usa la API de Anthropic con ANTHROPIC_API_KEY')
+ap.add_argument('--modelo', help='modelo del proveedor (por defecto gpt-6-luna / claude-haiku-5-5)')
 a = ap.parse_args()
+if a.openai or a.claude:
+    llm.usar('openai' if a.openai else 'claude', a.modelo)
+elif a.modelo:
+    llm.MODEL = a.modelo
 
 texto = (RAIZ / 'caso' / 'transacciones.csv').read_text().splitlines()
 tabla = '\n'.join(texto[:a.filas + 1])
