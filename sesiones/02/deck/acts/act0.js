@@ -227,7 +227,7 @@ costo     $0: corre en tu máquina</pre>
         <h2 class="t-title" style="margin-bottom:36px">Abre tu cuenta</h2>
         <div class="ws">
           <ol>
-            <li>Entra a<small class="mono" style="font-size:26px;white-space:nowrap;color:var(--accent)">databricks.com/learn/free-edition</small></li>
+            <li>Entra a<small class="mono" style="font-size:26px;white-space:nowrap"><a href="https://www.databricks.com/learn/free-edition" target="_blank" rel="noopener" style="color:var(--accent)">databricks.com/learn/free-edition</a></small></li>
             <li><b>Sign up for Free Edition</b><small>Continúa con Google: tu Gmail personal.</small></li>
             <li>Te deja en tu <b>workspace</b><small>Es tu espacio: catálogo, editor de SQL y modelos.</small></li>
           </ol>
@@ -251,6 +251,7 @@ costo     $0: corre en tu máquina</pre>
             <li><b>+ New</b> → <b>Add or upload data</b><small>O desde <b>Catalog</b> en el menú de la izquierda.</small></li>
             <li>Sube <span class="mono accent">caso/transacciones.csv</span><small>Del repo. Destino: <span class="mono">workspace.default</span>.</small></li>
             <li>Nombre de la tabla: <span class="mono accent">transacciones</span><small>Antes de crearla, revisa que <span class="mono">fecha</span> quede como DATE.</small></li>
+            <li>O con un comando, si ya tienes tu token: <span class="mono">upload_to_databricks.py</span><small>Siguiente lámina; el comando está en la de la pausa.</small></li>
             <li>Abre <b>SQL Editor</b> y prueba:
 <pre class="code">SELECT COUNT(*) FROM transacciones;</pre>
               <small>Debe dar 500.</small></li>
@@ -283,10 +284,10 @@ DATABRICKS_TOKEN=dapi…</pre>
               <small>HOST: la dirección de tu workspace, completa, como la ves en el navegador. Vienen comentadas en <span class="mono">.env.example</span>.</small></li>
           </ol>
           <div><div class="shot"><img src="../assets/wh-databricks-3-token.jpg" alt="Pantalla de Access tokens en Databricks"></div>
-            <div class="cap">Hoy no lo necesitas: el lab corre en el SQL Editor</div></div>
+            <div class="cap">Con él, upload_to_databricks.py sube el caso por ti</div></div>
         </div>`,
       notes: `
-        <p>Esto es opcional y hoy no lo necesitan: el lab corre en el SQL Editor del navegador. El token sirve para conectarse a Databricks desde código, desde Python o desde un agente.</p>
+        <p>Esto es opcional. El token sirve para conectarse a Databricks desde código, desde Python o desde un agente. Hoy lo usa un script, upload_to_databricks.py, que sube el caso por ustedes; si prefieren, lo suben a mano como en la lámina anterior.</p>
         <p>Si lo generan: lo copian en ese momento, porque no se vuelve a mostrar, y lo pegan en su punto env como DATABRICKS_TOKEN, junto con DATABRICKS_HOST, que es la dirección de su workspace: la que ven en el navegador. Son los nombres que usan las herramientas de Databricks. Un token es una contraseña: no va en el chat ni en git. Si se filtra, lo revocan en esta misma pantalla.</p>`,
     },
     {

@@ -17,14 +17,14 @@ La clase no depende de la hora de instalación: quien no tenga modelo local corr
 | 18 | lab-kv | **lab** | 8 |
 | 19–20 | lab-siguiente · seguro | **lab** + cierre | 15 |
 | 21 | restringir | teoría | 6 |
-| 22–24 | lab-restringido · forma-verdad · mascara-bonsai | **lab** + cierre | 23 |
-| 25 | pausa | | 10 |
-| 26–29 | familias · regla · precios · benchmark | teoría | 18 |
-| 30–33 | tres-formas · una-cadena · tool-loop · contexto-local | teoría | 15 |
-| 34–35 | lab-formas · que-ver | **lab** + cierre | 42 |
-| 36–37 | donde · lab-warehouse | teoría + **lab** | 24 |
-| 38–41 | memo · siguiente · gracias · fuentes | cierre | 6 |
-Total ≈ 3 h 13 (se agregaron ni-en-cero, lab-kv, mascara-bonsai y bonsai en lab-restringido). Si hay que recortar: `benchmark` (cabe en una frase de `familias`), o el lab del warehouse como tarea con `databricks_ai_query.sql`.
+| 22–25 | lab-restringido · forma-verdad · mascara-bonsai · mascara-paso | **lab** + cierre | 28 |
+| 26 | pausa | | 10 |
+| 27–31 | familias · cuantizacion · regla · precios · benchmark | teoría | 23 |
+| 32–35 | tres-formas · una-cadena · tool-loop · contexto-local | teoría | 15 |
+| 36–37 | lab-formas · que-ver | **lab** + cierre | 42 |
+| 38–39 | donde · lab-warehouse | teoría + **lab** | 24 |
+| 40–43 | memo · siguiente · gracias · fuentes | cierre | 6 |
+Total ≈ 3 h 23 (se agregaron ni-en-cero, lab-kv, bonsai en lab-restringido, mascara-bonsai, mascara-paso y cuantizacion). Si hay que recortar: `benchmark` (cabe en una frase de `familias`), o el lab del warehouse como tarea con `databricks_ai_query.sql`.
 
 ## Fe de erratas de la sesión 01 (lámina `repaso`, tercera tarjeta)
 `sesiones/01/lab-nanogpt/evaluar_transacciones.py` generaba en pedazos de 200 caracteres y en cada pedazo reiniciaba el contexto a un solo carácter (`x = x[:, -1:]`): la fila que cruzaba el corte salía cosida de dos mitades. Corregido el 28 nov (conserva `block_size` de contexto y decodifica solo lo nuevo). Con el modelo de respaldo: **97.7%** pasa todas las reglas (antes 74.0%); lo que falla es casi todo `total = cantidad × precio` (98.0%) y algún cliente inventado (CLI-0000). La lámina de la sesión 01 ya muestra los números corregidos.
@@ -32,6 +32,9 @@ Total ≈ 3 h 13 (se agregaron ni-en-cero, lab-kv, mascara-bonsai y bonsai en la
 ## KV cache y decodificación restringida con bonsai (28 nov, M-series 16 GB, Ollama 0.40.17)
 - `kv_cache.py` (20 filas, 1,090 tokens): en frío prefill 19.7 s (55 tok/s), decode 78 tokens en 8.5 s (9.2 tok/s); mismo prompt: 1,086 del caché, prefill 0.27 s, decode igual (8.1 s); otra pregunta al final: 578 de 1,094 del caché (bonsai es híbrido, qwen35: no reusa hasta el último token del prefijo), 9.6 s; otra letra al inicio: 0 del caché, 20.6 s. Con 60 filas (3,082 tokens): 55.2 s en frío, 0.21 s con caché, 54.6 s con un carácter distinto. La API nativa de Ollama devuelve `prompt_eval_cached_count`.
 - `schema_decoding.py` (10 filas, semilla 7). A temperatura 0.8: libre y restringida 10/10 en todo, no se ve diferencia (2 min 40 s). A 1.3 (el default del script): libre pasa todas 3/10 (comercio 4/10, método 5/10: inventa "Mercado Central", "FONAPOR"), restringida 10/10; aritmética 10/10 en las dos. 18 de 784 tokens forzados: "Aqu" 90% → "{" 0.00003%; "Café Tres V" + "ías" 25% → "olcanes" 0.0002%; "Café T" + "ost" 25% → "res" 0.005%.
+
+- `schema_decoding.py` parte 3 (una fila, temperatura 0, top 10): la máscara quitó >1% en 8 de 112 pasos. Paso 56, después de "Taller Mecánico R": quería "áp" 99.5% (iba a "Rápido", no existe), escribió "u" 1.9e-6% (Ruiz). Paso 41: quería "7" (CLI-0087 no existe). Pasos 5–7: quería la llave "trans…"/"fecha", el schema exige "filas". Por parte: estructura 4 de 57, comercio 3 de 9, cliente 1 de 8, fecha/método/cantidad/precio/total 0. Corrida completa 3 min.
+- `upload_to_databricks.py` (28 nov, contra el workspace del profesor): token, warehouse (estaba apagado, arrancó solo), volumen workspace.default.ai4data, tabla con tipos, comprobación 500 y 1291.67.
 
 ## Números de los labs de inferencia (modelo de respaldo, 28 nov)
 - `lab-inference/next_token.py`: `23+45=` → 6 (96.0%), 8 (97.8%) → 68; temperatura 1.5, 10 muestras: 68×7, 67×2, 63×1. `359+481=` → 129 (es 840), el 9 con 97.7%; a temperatura 0 y 0.7, 10 de 10 iguales.
