@@ -43,7 +43,7 @@ def usar(proveedor, modelo=None):
     BASE, MODEL, KEY = base, modelo or modelo_def, llave
 
 
-def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000):
+def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True):
     """Devuelve dict(texto, entrada, salida, segundos, avisos). `esquema`: JSON Schema de la respuesta.
 
     Cada proveedor acepta parámetros un poco distintos. Si uno los rechaza (error 400),
@@ -52,7 +52,10 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000):
     - max_tokens: algunos modelos de OpenAI piden max_completion_tokens.
     - json_schema: si no lo acepta, prueba json_object y luego texto libre.
     max_tokens es alto porque los modelos que razonan gastan tokens antes de contestar.
+    pensar=False le pide a qwen3 que no razone (agrega /no_think): más rápido, a veces peor.
     """
+    if not pensar and 'qwen3' in MODEL.lower():
+        mensajes = mensajes[:-1] + [{**mensajes[-1], 'content': mensajes[-1]['content'] + ' /no_think'}]
     body = {'model': MODEL, 'messages': mensajes, 'max_tokens': max_tokens}
     if temperatura is not None:
         body['temperature'] = temperatura
@@ -87,12 +90,27 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000):
             'segundos': time.time() - t0, 'avisos': avisos}
 
 
+def es_local():
+    return 'localhost' in BASE or '127.0.0.1' in BASE
+
+
 def _post(body):
     req = urllib.request.Request(f'{BASE}/chat/completions', data=json.dumps(body).encode(),
                                  headers={'Content-Type': 'application/json',
                                           **({'Authorization': f'Bearer {KEY}'} if KEY else {})})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and es_local():
+            raise SystemExit(f'Ollama no tiene el modelo {MODEL}. Descárgalo con:  ollama pull {MODEL}') from None
+        if e.code in (401, 403):
+            raise SystemExit(f'El proveedor rechazó la llave ({e.code}). Revisa la llave en tu .env.') from None
+        raise
+    except urllib.error.URLError as e:
+        if es_local():
+            raise SystemExit(f'No encuentro Ollama en {BASE}. Abre la app de Ollama (o corre: ollama serve) y vuelve a intentar.') from None
+        raise SystemExit(f'No pude conectar con {BASE}: {e.reason}') from None
 
 
 ESQUEMA_RESPUESTA = {
