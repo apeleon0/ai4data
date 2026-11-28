@@ -19,6 +19,8 @@ Módulo 1 · Fundamentos de LLMs para Análisis de Datos.
 | [lab-local-model/](lab-local-model/) | Una pregunta a tu modelo: respuesta, tokens, tiempo y velocidad | `ask.py [--no-thinking] [--question "..."]` |
 | [lab-inference/](lab-inference/) | Con tu modelo de sumas de la sesión 01: la probabilidad de cada siguiente carácter, y la misma suma a temperatura 0, 0.7 y 1.5 | `next_token.py [--prompt "359+481="] [--samples 20]` |
 | | Con tu modelo de transacciones: filas libres contra decodificación restringida (fechas reales y catálogo), revisadas con las reglas de negocio de la sesión 01 | `constrained_decoding.py [--rows 200]` |
+| | Con tu modelo local: prefill contra decode, y cuándo se reusa el KV cache (mismo prompt, otra pregunta al final, otra letra al inicio) | `kv_cache.py [--rows 20]` |
+| | Con tu modelo local: transacciones libres contra JSON Schema (la máscara que arma Ollama), con las reglas de la sesión 01, y los tokens que el schema le forzó al modelo | `schema_decoding.py [--rows 10] [--temperature 0.8]` |
 | [lab-answer-strategies/](lab-answer-strategies/) | El set dorado con tres estrategias de respuesta, y su marcador: exactitud, consenso, costo, latencia y tokens | `score.py --strategy compute\|sql\|tool` |
 | | Junta tus marcadores en una tabla Markdown para el memo | `compare.py` |
 | [lab-warehouse/](lab-warehouse/) | El modelo dentro de Databricks con `ai_query`: la verdad con SQL, el modelo calculando, la misma pregunta 5 veces y el modelo escribiendo SQL | `databricks_ai_query.sql` (en el SQL Editor) |

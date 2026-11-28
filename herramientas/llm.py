@@ -52,9 +52,11 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, think=True, 
     Cada proveedor acepta parámetros un poco distintos. Si uno los rechaza (error 400, o 501
     si el runtime no lo implementa), se reintenta sin lo que rechazó y se deja un aviso,
     en lugar de tronar a mitad del lab:
-    - temperatura: Claude 4.7 en adelante solo acepta 1; algunos modelos de razonamiento, ninguna.
+    - temperatura: Claude 4.7 en adelante, por este endpoint compatible, da 400 con cualquier valor
+      menor a 1 (en su API nativa la rechaza siempre); los modelos de razonamiento de OpenAI, también.
     - max_tokens: algunos modelos de OpenAI piden max_completion_tokens.
-    - reasoning_effort: si no lo acepta, se usa el razonamiento por defecto del modelo.
+    - reasoning_effort: si no lo acepta, se usa el razonamiento por defecto del modelo. El endpoint
+      compatible de Anthropic lo ignora sin error: con --claude, think=False no apaga el razonamiento.
     - json_schema: si no lo acepta, prueba json_object y luego texto libre (el runner MLX
       de Ollama en Mac contesta 501; las etiquetas -q4_K_M usan llama.cpp y sí lo aceptan).
     max_tokens es alto porque los modelos que razonan gastan tokens antes de contestar.
