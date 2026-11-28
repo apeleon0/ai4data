@@ -40,9 +40,8 @@ def filas(n):
     buf = ''
     while len(out) < n:
         x = model.generate(x, 200, temperature=0.8, top_k=200)
-        texto = ''.join(itos[int(i)] for i in x[0].tolist())
-        x = x[:, -1:]
-        buf += texto[1:]
+        buf += ''.join(itos[int(i)] for i in x[0, -200:].tolist())
+        x = x[:, -model.config.block_size:]  # conserva el contexto: sin esto, la fila que cruza el corte sale cosida de dos mitades
         *completas, buf = buf.split('\n')
         out += [f for f in completas if f]
     return out[:n]

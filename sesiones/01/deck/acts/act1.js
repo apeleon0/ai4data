@@ -9,18 +9,18 @@
   const py = (l) => Y0 + ((LMAX - l) / (LMAX - LMIN)) * (Y1 - Y0);
   const path = LOSS.map(([s, l], i) => `${i ? 'L' : 'M'}${px(s).toFixed(1)} ${py(l).toFixed(1)}`).join(' ');
 
-  // Transactions: lab-nanogpt/evaluar_transacciones.py, 300 rows, seed 1337 (run of 21 Nov 2026).
-  // Rates are over all 300 rows: a malformed row fails every check.
+  // Transactions: lab-nanogpt/evaluar_transacciones.py, 300 rows (run of 28 Nov 2026, after fixing the eval).
+  // Erratum: the 21 Nov run (74.0%) cut the context every 200 characters, stitching ~1 row in 4 from two halves.
   const TX = {
     n: 300,
-    reglas: [['Forma: 7 columnas', '87.7%'], ['El cliente existe', '87.7%'], ['El método existe', '87.0%'],
-      ['La fecha existe', '85.7%'], ['total = cantidad × precio', '85.0%'], ['El comercio existe', '79.0%']],
-    todas: '74.0%',
+    reglas: [['Forma: 7 columnas', '99.7%'], ['El cliente existe', '99.3%'], ['El método existe', '99.7%'],
+      ['La fecha existe', '99.7%'], ['El comercio existe', '99.7%'], ['total = cantidad × precio', '98.0%']],
+    todas: '97.7%',
     malas: [
-      ['2026-02-30,CLI-0100,Farmacia del Centro,SPEI,1,224.50,224.50', 'el 30 de febrero no existe'],
-      ['2026-03-07,CLI-0236,Café Tres Volco Ruiz,TDC,4,1790.50,6162.00', '4 × 1,790.50 = 7,162.00 · y el comercio no existe'],
-      ['2026-05-04,CLI-0190,Ferretería Lupita,SPEI,3,47.50,142.50', 'comercio inventado: mezcla de dos reales'],
-      ['2026-06-16,CLI-0013,Tortillería Lupita,TDDD,5,141.50,707.50', 'el método TDDD no existe'],
+      ['2026-06-11,CLI-0060,Panadería La Espiga,TDC,4,63.00,292.00', '4 × 63.00 = 252.00'],
+      ['2026-02-16,CLI-0270,Abarrotes La Esperanza,SPEI,4,120.50,582.00', '4 × 120.50 = 482.00'],
+      ['2026-02-25,CLI-0237,Óptica Visión Clara,SPEI,4,3225.00,13090.00', '4 × 3,225.00 = 12,900.00'],
+      ['2026-01-23,CLI-0000,Taller Mecánico Ruiz,EFECTIVO,3,2277.50,6832.50', 'el cliente CLI-0000 no existe'],
     ],
   };
 
@@ -312,11 +312,12 @@ uv run sesiones/01/lab-nanogpt/evaluar_transacciones.py</pre>
       notes: `
         <p>Ahora el segundo modelo, el de transacciones. Es otro modelo, entrenado con trece mil filas. Una vez entrenado, hicimos inferencia: le pedimos trescientas filas nuevas, que nunca existieron, y revisamos cada una con código contra el catálogo y las reglas del negocio.</p>
         <p class="dir">[Leer la tabla de arriba abajo.]</p>
-        <p>Casi nueve de cada diez filas tienen la forma correcta, y en todas esas el cliente existe: CLI guion cuatro dígitos es un patrón fácil. Lo que más falla es el comercio, que es texto libre.</p>
+        <p>Casi todas las filas tienen la forma correcta, y el cliente, el comercio, el método y la fecha existen: aprendió el catálogo.</p>
         <p class="dir">[Clic.]</p>
-        <p>Si pedimos que pase todas las reglas a la vez, queda el 74 por ciento. Una de cada cuatro filas no la aceptaría el sistema.</p>
+        <p>Si pedimos que pase todas las reglas a la vez, queda el 97.7 por ciento. Lo que falla es la aritmética: total igual a cantidad por precio. Igual que en las sumas.</p>
         <p class="dir">[Clic.]</p>
-        <p>Y lo peligroso es cómo se ven. El 30 de febrero. Un total de 6,162 cuando cuatro por 1,790.50 da 7,162: se le olvidó llevar uno, igual que en las sumas. Una Ferretería Lupita, que mezcla dos comercios reales. Un método TDDD. Si ven esto en un CSV de mil renglones, no les llama la atención.</p>`,
+        <p>Y lo peligroso es cómo se ven. Cuatro por 63 da 252, no 292. Cuatro por 120.50 da 482, no 582. Y de vez en cuando, un cliente CLI-0000 que no existe. Si ven esto en un CSV de mil renglones, no les llama la atención.</p>
+        <p class="dir">[Fe de erratas: en clase dijimos 74%. El script de evaluación cortaba el contexto cada 200 caracteres y cosía filas de dos mitades; corregido el 28 de nov.]</p>`,
     },
     {
       id: 'leccion',

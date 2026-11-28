@@ -86,7 +86,7 @@ Todo desemboca en el **marcador v0** de cada alumno (exactitud, varianza, costo,
 
 ### 3.1 Transacciones
 `evaluar_transacciones.py`, 300 filas, temperatura 0.8, semilla 1337. Porcentajes sobre las 300 filas (una fila mal formada falla todas las reglas):
-forma 87.7% · cliente existe 87.7% · método existe 87.0% · fecha existe 85.7% · total = cantidad × precio 85.0% · comercio existe 79.0% · **pasa todas 74.0%**.
+forma 99.7% · cliente existe 99.3% · método 99.7% · fecha 99.7% · comercio 99.7% · total = cantidad × precio 98.0% · **pasa todas 97.7%** (corrida del 28 nov). Fe de erratas: la corrida del 21 nov (y la de clase) dio 74.0% porque `evaluar_transacciones.py` reiniciaba el contexto cada 200 caracteres y la fila que cruzaba el corte salía cosida de dos mitades.
 Ejemplos reales en la lámina: `2026-02-30` (fecha), `Café Tres Volco Ruiz … 4,1790.50,6162.00` (total: 4 × 1,790.50 = 7,162; y comercio), `Ferretería Lupita` (comercio inventado), `TDDD` (método).
 
 ### 3.2 Lab de 20 corridas

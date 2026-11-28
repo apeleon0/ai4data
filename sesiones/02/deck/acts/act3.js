@@ -46,9 +46,22 @@
     #s-lab-warehouse .lw h3 { font-size: 38px; font-weight: 500; margin: 12px 0 12px; }
     #s-lab-warehouse .lw p { font-size: 27px; color: var(--dim); line-height: 1.35; margin: 0; }
     #s-lab-warehouse .lw-files { margin-top: 52px; font-size: 32px; line-height: 1.5; }
+
+    #s-una-cadena .uc { display: grid; grid-template-columns: 0.62fr 1.38fr; gap: 48px; }
+    #s-una-cadena .uc p { font-size: 28px; color: var(--dim); line-height: 1.38; margin: 0 0 18px; }
+    #s-una-cadena .uc pre.raw { font-family: var(--mono); font-size: 23px; line-height: 1.45; margin: 0; white-space: pre; border: var(--stroke) solid var(--hair); border-radius: 14px; padding: 20px 24px; }
+    #s-una-cadena .uc pre.raw .s { color: var(--faint); }
+    #s-una-cadena .uc pre.raw .t { color: var(--accent); }
+
+    #s-tool-loop .tl { list-style: none; padding: 0; margin: 0; max-width: 1680px; }
+    #s-tool-loop .tl li { display: grid; grid-template-columns: 90px 260px 1fr; gap: 24px; padding: 20px 0; border-top: 2px solid var(--hair); font-size: 32px; line-height: 1.3; align-items: baseline; }
+    #s-tool-loop .tl li:last-child { border-bottom: 2px solid var(--hair); }
+    #s-tool-loop .tl .n { font-family: var(--mono); font-size: 26px; color: var(--accent); }
+    #s-tool-loop .tl .who { font-family: var(--mono); font-size: 24px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+    #s-tool-loop .tl-foot { margin-top: 40px; font-size: 36px; max-width: 1640px; line-height: 1.3; }
   `);
 
-  Deck.act(3, 'Formas y lugares', [
+  Deck.act(4, 'Formas y lugares', [
     {
       id: 'tres-formas',
       title: 'Tres formas de responder',
@@ -71,9 +84,9 @@
             <p class="flow">esquema + pregunta → modelo → SQL → base → número</p>
           </div>
           <div data-step="2">
-            <div class="n">03 · sesión 6</div>
+            <div class="n">03 · hoy</div>
             <h3>El modelo usa herramientas</h3>
-            <p>Decide qué consultar, lo corre, lee el resultado y sigue: un agente.</p>
+            <p>Decide qué consultar, tu código lo corre, el modelo lee el resultado y sigue: un agente.</p>
             <p class="flow">pregunta → modelo ⇄ herramientas → número</p>
           </div>
         </div>`,
@@ -82,7 +95,69 @@
         <p class="dir">[Clic.]</p>
         <p>Dos: el modelo escribe SQL. No le das los datos, le das el esquema: nombres de columnas, tipos, un par de filas de ejemplo. Escribe la consulta y la base la corre sobre todos los datos. El modelo no suma; escribe la consulta que suma.</p>
         <p class="dir">[Clic.]</p>
-        <p>Tres: el modelo usa herramientas. Él decide qué consultar, lo corre, lee el resultado y sigue. Eso ya es un agente, y lo construimos en la sesión seis. Hoy medimos las dos primeras.</p>`,
+        <p>Tres: el modelo usa herramientas. Él decide qué consultar, nuestro código lo corre, el modelo lee el resultado y sigue. Eso ya es un agente mínimo. Hoy medimos las tres; en la sesión seis lo hacemos en serio.</p>`,
+    },
+    {
+      id: 'una-cadena',
+      title: 'Para el modelo, todo es una cadena',
+      time: 300,
+      particles: { shape: 'grid', opacity: 0.12 },
+      html: `
+        <div class="t-label">Tool calling por dentro · plantilla de chat de qwen (simplificada)</div>
+        <h2 class="t-title" style="margin-bottom:26px">Para el modelo, todo es una cadena</h2>
+        <div class="uc">
+          <div>
+            <p>Tus mensajes (system, user, assistant) se pegan en un solo texto con tokens especiales.</p>
+            <p data-step="1">Las herramientas también: su descripción en JSON va dentro del texto.</p>
+            <p data-step="2">Y el modelo "llama" a una herramienta escribiendo texto: un JSON entre etiquetas. Predice el siguiente token, como siempre.</p>
+          </div>
+<pre class="raw"><span class="s">&lt;|im_start|&gt;</span>system
+Eres un analista de datos…
+<span class="t">&lt;tools&gt;</span>{"name": "consultar_sql", "parameters": …}<span class="t">&lt;/tools&gt;</span><span class="s">&lt;|im_end|&gt;</span>
+<span class="s">&lt;|im_start|&gt;</span>user
+¿Cuántas transacciones hay?<span class="s">&lt;|im_end|&gt;</span>
+<span class="s">&lt;|im_start|&gt;</span>assistant
+<span class="t">&lt;tool_call&gt;</span>
+{"name": "consultar_sql",
+ "arguments": {"sql": "SELECT COUNT(*) FROM t"}}
+<span class="t">&lt;/tool_call&gt;</span><span class="s">&lt;|im_end|&gt;</span>
+<span class="s">&lt;|im_start|&gt;</span>user
+<span class="t">&lt;tool_response&gt;</span>[[500]]<span class="t">&lt;/tool_response&gt;</span><span class="s">&lt;|im_end|&gt;</span>
+<span class="s">&lt;|im_start|&gt;</span>assistant
+500<span class="s">&lt;|im_end|&gt;</span></pre>
+        </div>`,
+      notes: `
+        <p>Antes del lab, cómo funciona el tool calling por dentro, porque no tiene nada de magia. Ustedes mandan una lista de mensajes: system, user, assistant. El modelo no ve mensajes: ve una sola cadena de texto. La plantilla de chat pega todo con tokens especiales; esta es la de qwen, simplificada.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Las herramientas también entran como texto: su nombre, su descripción y sus parámetros en JSON, dentro del prompt.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Y cuando el modelo "llama" una herramienta, lo que hace es escribir: un JSON entre etiquetas tool_call. Predice el siguiente token, como su modelo de sumas. Ollama o el proveedor detectan esas etiquetas y se las entregan a ustedes como tool_calls. Fíjense que el resultado regresa como un mensaje más, y el modelo sigue escribiendo.</p>`,
+    },
+    {
+      id: 'tool-loop',
+      title: 'El ciclo',
+      time: 240,
+      particles: { shape: 'ring', opacity: 0.12 },
+      html: `
+        <div class="t-label">Tool calling · quién hace qué</div>
+        <h2 class="t-title" style="margin-bottom:26px">El modelo pide. Tu código ejecuta.</h2>
+        <ul class="tl">
+          <li><span class="n">01</span><span class="who">Tu código</span><span>Manda la pregunta y la lista de herramientas.</span></li>
+          <li data-step="1"><span class="n">02</span><span class="who">Modelo</span><span>Escribe una llamada: <span class="mono">consultar_sql({"sql": "…"})</span>. No ejecuta nada.</span></li>
+          <li data-step="2"><span class="n">03</span><span class="who">Tu código</span><span>Corre el SQL en DuckDB y agrega el resultado a la conversación.</span></li>
+          <li data-step="3"><span class="n">04</span><span class="who">Tu código</span><span>Reenvía <em>toda</em> la conversación. El modelo pide otra cosa, o contesta.</span></li>
+        </ul>
+        <p class="tl-foot" data-step="4">Repetir hasta que conteste: eso es un agente. Lo que el modelo puede tocar lo decides tú, en el paso 3.</p>`,
+      notes: `
+        <p>El ciclo, paso por paso. Uno: su código manda la pregunta y las herramientas disponibles.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Dos: el modelo escribe una llamada. No ejecuta nada; no puede.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Tres: su código la ejecuta. Aquí es donde viven los permisos: si su función solo permite SELECT, el modelo solo puede leer.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Cuatro: reenvían toda la conversación, con el resultado. Cada vuelta paga otra vez todos los tokens anteriores; eso lo van a ver en el marcador.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Repetir hasta que conteste: eso es un agente. Lo de la sesión uno: un modelo de lenguaje con herramientas en un ciclo.</p>`,
     },
     {
       id: 'contexto-local',
@@ -104,6 +179,69 @@
         <p>Nuestra tabla completa son unos dieciocho mil tokens. No le cabe. Y lo peor: Ollama la corta y el modelo contesta igual, con toda seguridad, sobre un pedazo de la tabla.</p>
         <p class="dir">[Clic.]</p>
         <p>Por eso en el modo calcula le damos cincuenta filas, y la respuesta correcta la calculamos con SQL sobre esas mismas cincuenta. Así la comparación es justa.</p>`,
+    },
+    {
+      id: 'lab-formas',
+      title: 'Lab · calcula vs SQL',
+      time: 2100,
+      label: 'Lab · 35 min',
+      particles: { shape: 'swarm', opacity: 0.12 },
+      html: `
+        <div class="t-label">Lab · 35 minutos · sesiones/02/lab-formas</div>
+        <h2 class="t-title" style="margin-bottom:28px">Tres formas, en tu modelo</h2>
+        ${Timer.html(35)}
+        <div class="lf">
+          <div>
+            <div class="t-label accent">Tu modelo (lo que diga tu .env)</div>
+<pre class="code">uv run sesiones/02/lab-formas/formas.py --modo calcula
+uv run sesiones/02/lab-formas/formas.py --modo sql
+uv run sesiones/02/lab-formas/formas.py --modo herramienta</pre>
+            <div class="t-label accent" style="margin-top:30px">Con tu llave (o la mía, en pantalla)</div>
+<pre class="code">uv run sesiones/02/lab-formas/formas.py --modo herramienta --claude</pre>
+            <div class="t-label accent" style="margin-top:30px">La tabla para tu memo</div>
+<pre class="code">uv run sesiones/02/lab-formas/tabla.py</pre>
+          </div>
+          <ul>
+            <li><b>10 preguntas × 2 corridas</b> del set dorado, en cada modo.</li>
+            <li><b>calcula:</b> 50 filas en el prompt.</li>
+            <li><b>sql:</b> solo el esquema; DuckDB corre la consulta sobre las 500 filas.</li>
+            <li><b>herramienta:</b> te imprime la primera traza completa; <span class="mono">--traza</span> para todas.</li>
+            <li><b>¿Va lento?</b> <span class="mono">--sin-pensar</span> o <span class="mono">--k 1</span>.</li>
+            <li><b>¿OpenAI?</b> <span class="mono">--openai</span> en lugar de <span class="mono">--claude</span>.</li>
+          </ul>
+        </div>`,
+      notes: `
+        <p>El lab central del día. formas.py corre las diez preguntas del set dorado, dos veces cada una, en un modo. Córranlo en los tres modos con su modelo: el local si hicieron la hora de instalación, o el que tengan en su punto env.</p>
+        <p>En modo herramienta, la primera pregunta les imprime la traza completa: qué SQL pidió el modelo, qué le devolvió el script y qué contestó. Es el ciclo de la lámina anterior, en vivo.</p>
+        <p>Si tienen llave, córranlo también con --claude o --openai, en cualquier modo. Si no, yo lo corro en pantalla con la mía y comparten mi tabla.</p>
+        <p>Al final, tabla.py junta todo en una tabla en Markdown que pegan tal cual en el memo.</p>
+        <p class="dir">[Clic en el cronómetro. Correr yo el modo sql con --claude primero: es el rápido. Si el local va muy lento: --sin-pensar o --k 1. Al minuto 30, avisar.]</p>`,
+    },
+    {
+      id: 'que-ver',
+      title: 'Qué mirar en tu tabla',
+      time: 420,
+      particles: { shape: 'grid', opacity: 0.14 },
+      html: `
+        <div class="t-label">Resultados · pega tu tabla en el chat</div>
+        <h2 class="t-title" style="margin-bottom:28px">Qué mirar en tu tabla</h2>
+        <ul class="qv">
+          <li><span class="n">01</span><span>Exactitud: calcula vs sql vs herramienta, en el mismo modelo<small>¿El modelo chico mejora cuando no tiene que sumar?</small></span></li>
+          <li data-step="1"><span class="n">02</span><span>Tokens por respuesta<small>Leer filas cuesta miles; escribir una consulta, cientos.</small></span></li>
+          <li data-step="2"><span class="n">03</span><span>Costo × 1,000 preguntas<small>Lo que pagarías si esto lo usara todo tu equipo un mes.</small></span></li>
+          <li data-step="3"><span class="n">04</span><span>Latencia: tu laptop vs la API<small>¿Cuánto esperarías tú, y cuánto esperaría tu usuario?</small></span></li>
+          <li data-step="4"><span class="n">05</span><span>Errores de SQL y vueltas<small>Con herramienta, el modelo ve el error y puede corregirse; cada vuelta reenvía toda la conversación.</small></span></li>
+        </ul>`,
+      notes: `
+        <p>Peguen su tabla en el chat y vamos viéndolas. Primero, exactitud en el mismo modelo, calcula contra sql. ¿El modelo chico mejora cuando no tiene que sumar, solo escribir la consulta?</p>
+        <p class="dir">[Clic.]</p>
+        <p>Tokens por respuesta: leer cincuenta filas cuesta miles; escribir una consulta, cientos. Y en modo sql el modelo contestó sobre las quinientas filas, no sobre cincuenta.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Multipliquen el costo por mil preguntas: es lo que pagaría su equipo en un mes.</p>
+        <p class="dir">[Clic.]</p>
+        <p>Latencia: su laptop contra la API. ¿Cuánto esperarían ustedes, y cuánto su usuario?</p>
+        <p class="dir">[Clic.]</p>
+        <p>Y los errores de SQL: una consulta que no corre cuenta como respuesta incorrecta. Revisen en el JSON de resultados qué SQL escribió.</p>`,
     },
     {
       id: 'donde',
@@ -155,88 +293,15 @@
         <p>Lo pueden revisar con esta consulta. En un banco, si el regulador pide que todo se procese en una región, esto no lo decide el analista en un lab: lo decide cumplimiento.</p>`,
     },
     {
-      id: 'lab-formas',
-      title: 'Lab · calcula vs SQL',
-      time: 2100,
-      label: 'Lab · 35 min',
-      particles: { shape: 'swarm', opacity: 0.12 },
-      html: `
-        <div class="t-label">Lab · 35 minutos · sesiones/02/lab-formas</div>
-        <h2 class="t-title" style="margin-bottom:28px">Calcula vs SQL, en tu modelo</h2>
-        ${Timer.html(35)}
-        <div class="lf">
-          <div>
-            <div class="t-label accent">Tu modelo (lo que diga tu .env)</div>
-<pre class="code">uv run sesiones/02/lab-formas/formas.py --modo calcula
-uv run sesiones/02/lab-formas/formas.py --modo sql</pre>
-            <div class="t-label accent" style="margin-top:30px">Con tu llave (o la mía, en pantalla)</div>
-<pre class="code">uv run sesiones/02/lab-formas/formas.py --modo calcula --claude
-uv run sesiones/02/lab-formas/formas.py --modo sql --claude</pre>
-            <div class="t-label accent" style="margin-top:30px">La tabla para tu memo</div>
-<pre class="code">uv run sesiones/02/lab-formas/tabla.py</pre>
-          </div>
-          <ul>
-            <li><b>10 preguntas × 2 corridas</b> del set dorado, en cada modo.</li>
-            <li><b>calcula:</b> 50 filas en el prompt.</li>
-            <li><b>sql:</b> solo el esquema; DuckDB corre la consulta sobre las 500 filas.</li>
-            <li><b>¿Va lento?</b> <span class="mono">--sin-pensar</span> o <span class="mono">--k 1</span>.</li>
-            <li><b>¿OpenAI?</b> <span class="mono">--openai</span> en lugar de <span class="mono">--claude</span>.</li>
-          </ul>
-        </div>`,
-      notes: `
-        <p>El lab central del día. formas.py corre las diez preguntas del set dorado, dos veces cada una, en un modo. Córranlo en los dos modos con su modelo: el local si hicieron la hora de instalación, o el que tengan en su punto env.</p>
-        <p>Si tienen llave, córranlo también con --claude o --openai. Si no, yo lo corro en pantalla con la mía y comparten mi tabla.</p>
-        <p>Al final, tabla.py junta todo en una tabla en Markdown que pegan tal cual en el memo.</p>
-        <p class="dir">[Clic en el cronómetro. Correr yo el modo sql con --claude primero: es el rápido. Si el local va muy lento: --sin-pensar o --k 1. Al minuto 30, avisar.]</p>`,
-    },
-    {
-      id: 'que-ver',
-      title: 'Qué mirar en tu tabla',
-      time: 420,
-      particles: { shape: 'grid', opacity: 0.14 },
-      html: `
-        <div class="t-label">Resultados · pega tu tabla en el chat</div>
-        <h2 class="t-title" style="margin-bottom:28px">Qué mirar en tu tabla</h2>
-        <ul class="qv">
-          <li><span class="n">01</span><span>Exactitud: calcula vs sql, en el mismo modelo<small>¿El modelo chico mejora cuando solo escribe la consulta?</small></span></li>
-          <li data-step="1"><span class="n">02</span><span>Tokens por respuesta<small>Leer filas cuesta miles; escribir una consulta, cientos.</small></span></li>
-          <li data-step="2"><span class="n">03</span><span>Costo × 1,000 preguntas<small>Lo que pagarías si esto lo usara todo tu equipo un mes.</small></span></li>
-          <li data-step="3"><span class="n">04</span><span>Latencia: tu laptop vs la API<small>¿Cuánto esperarías tú, y cuánto esperaría tu usuario?</small></span></li>
-          <li data-step="4"><span class="n">05</span><span>Errores de SQL<small>Una consulta que no corre también es una respuesta incorrecta.</small></span></li>
-        </ul>`,
-      notes: `
-        <p>Peguen su tabla en el chat y vamos viéndolas. Primero, exactitud en el mismo modelo, calcula contra sql. ¿El modelo chico mejora cuando no tiene que sumar, solo escribir la consulta?</p>
-        <p class="dir">[Clic.]</p>
-        <p>Tokens por respuesta: leer cincuenta filas cuesta miles; escribir una consulta, cientos. Y en modo sql el modelo contestó sobre las quinientas filas, no sobre cincuenta.</p>
-        <p class="dir">[Clic.]</p>
-        <p>Multipliquen el costo por mil preguntas: es lo que pagaría su equipo en un mes.</p>
-        <p class="dir">[Clic.]</p>
-        <p>Latencia: su laptop contra la API. ¿Cuánto esperarían ustedes, y cuánto su usuario?</p>
-        <p class="dir">[Clic.]</p>
-        <p>Y los errores de SQL: una consulta que no corre cuenta como respuesta incorrecta. Revisen en el JSON de resultados qué SQL escribió.</p>`,
-    },
-    {
-      id: 'pausa',
-      title: 'Pausa',
-      time: 600,
-      class: 'middle',
-      particles: { shape: 'ring', opacity: 0.2 },
-      html: `
-        ${Timer.html(10)}
-        <p class="pa">Pausa</p>
-        <p class="t-small dim" style="margin-top:30px">Mientras tanto: carga <span class="mono">caso/transacciones.csv</span> como tabla en tu Snowflake o Databricks.</p>`,
-      notes: `<p>Diez minutos. Si les da tiempo, suban el CSV del caso como tabla en su warehouse: es el primer paso del siguiente lab.</p>`,
-    },
-    {
       id: 'lab-warehouse',
       title: 'Lab · el modelo dentro del warehouse',
-      time: 1500,
-      label: 'Lab · 25 min',
+      time: 1200,
+      label: 'Lab · 20 min',
       particles: { shape: 'swarm', opacity: 0.12 },
       html: `
-        <div class="t-label">Lab · 25 minutos · sesiones/02/lab-warehouse</div>
+        <div class="t-label">Lab · 20 minutos · sesiones/02/lab-warehouse</div>
         <h2 class="t-title" style="margin-bottom:28px">El modelo dentro del warehouse</h2>
-        ${Timer.html(25)}
+        ${Timer.html(20)}
         <div class="lw">
           <div><div class="n">0</div><h3>Carga</h3><p><span class="mono">caso/transacciones.csv</span> como tabla <span class="mono">transacciones</span>.</p></div>
           <div><div class="n">1 · 2</div><h3>Verdad y modelo</h3><p>La verdad con SQL; el modelo calcula sobre 50 filas, en la misma consulta.</p></div>

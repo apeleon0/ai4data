@@ -43,7 +43,7 @@ def usar(proveedor, modelo=None):
     BASE, MODEL, KEY = base, modelo or modelo_def, llave
 
 
-def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True):
+def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True, herramientas=None):
     """Devuelve dict(texto, entrada, salida, segundos, avisos). `esquema`: JSON Schema de la respuesta.
 
     Cada proveedor acepta parámetros un poco distintos. Si uno los rechaza (error 400),
@@ -53,12 +53,16 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True)
     - json_schema: si no lo acepta, prueba json_object y luego texto libre.
     max_tokens es alto porque los modelos que razonan gastan tokens antes de contestar.
     pensar=False le pide a qwen3 que no razone (agrega /no_think): más rápido, a veces peor.
+    herramientas: lista de herramientas en formato OpenAI; el mensaje crudo del modelo
+    (con sus tool_calls, si pidió alguna) viene en r['mensaje'].
     """
-    if not pensar and 'qwen3' in MODEL.lower():
+    if not pensar and 'qwen3' in MODEL.lower() and mensajes[-1].get('role') == 'user':
         mensajes = mensajes[:-1] + [{**mensajes[-1], 'content': mensajes[-1]['content'] + ' /no_think'}]
     body = {'model': MODEL, 'messages': mensajes, 'max_tokens': max_tokens}
     if temperatura is not None:
         body['temperature'] = temperatura
+    if herramientas:
+        body['tools'] = herramientas
     if esquema:
         body['response_format'] = {'type': 'json_schema',
                                    'json_schema': {'name': 'respuesta', 'strict': True, 'schema': esquema}}
@@ -87,7 +91,7 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True)
     texto = r['choices'][0]['message'].get('content') or ''
     texto = re.sub(r'<think>.*?</think>', '', texto, flags=re.S).strip()  # qwen3 en Ollama puede incluir su razonamiento
     return {'texto': texto, 'entrada': u.get('prompt_tokens', 0), 'salida': u.get('completion_tokens', 0),
-            'segundos': time.time() - t0, 'avisos': avisos}
+            'segundos': time.time() - t0, 'avisos': avisos, 'mensaje': r['choices'][0]['message']}
 
 
 def es_local():
