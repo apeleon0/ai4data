@@ -57,7 +57,7 @@ resp, defs, tok, seg = [], Counter(), 0, 0.0
 for i in range(a.n):
     r = llm.chat(mensajes, llm.ESQUEMA_RESPUESTA if a.esquema else None, a.temperatura)
     avisar(r)
-    v = llm.extraer_valor(r['texto'])
+    v = '' if r.get('fin') == 'length' else llm.extraer_valor(r['texto'])  # cortada: la última cifra no es la respuesta
     try:
         v = round(float(v), 2)
     except (TypeError, ValueError):
@@ -70,11 +70,15 @@ for i in range(a.n):
             pass
     print(f'  {i + 1:2d}  {v}')
 
-c = Counter(resp)
-moda, veces = c.most_common(1)[0]
+c = Counter(v for v in resp if v != '')
+vacias = a.n - sum(c.values())
 print(f'\nverdad: {verdad}')
-print(f'distintas   {len(c)} de {a.n}')
-print(f'consenso    {veces / a.n:.0%}  (la más común: {moda})')
+if vacias:
+    print(f'sin resp.   {vacias} de {a.n}  (vacías o cortadas: cuentan como incorrectas; no entran en distintas ni consenso)')
+if c:
+    moda, veces = c.most_common(1)[0]
+    print(f'distintas   {len(c)} de {a.n - vacias}')
+    print(f'consenso    {veces / a.n:.0%}  (la más común: {moda})')
 for k, t in verdad.items():
     print(f'exactitud   {sum(llm.coincide(v, t) for v in resp) / a.n:.0%}  si "tarjeta" = {k}')
 print(f'tokens      {tok / a.n:,.0f} por corrida · {seg / a.n:.1f} s por corrida')
