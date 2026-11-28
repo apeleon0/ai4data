@@ -6,7 +6,7 @@
 ¿Qué pregunta de datos quieres contestar, y quién la hace? ¿Es un conteo, un monto, un juicio con categorías fijas o una explicación?
 
 ## 2. Lo que medí
-Pega aquí la salida de `uv run sesiones/02/lab-formas/tabla.py`.
+Pega aquí la salida de `uv run sesiones/02/lab-answer-strategies/compare.py`.
 
 | Modelo | Dónde | Modo | Exactitud | Consenso | Costo por respuesta | Latencia | Tokens por respuesta |
 |---|---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Del warehouse (Snowflake o Databricks): ¿coincidió el modelo con la verdad? ¿
 
 ## 3. Mi elección
 - **Modelo:**
-- **Forma** (calcula / escribe SQL / herramienta):
+- **Estrategia** (compute: calcula / sql: escribe SQL / tool: pide consultas):
 - **Lugar** (mi máquina / API / warehouse):
 - **Por qué**, con los números de arriba:
 

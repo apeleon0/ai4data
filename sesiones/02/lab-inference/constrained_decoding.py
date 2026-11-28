@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Decodificación restringida con TU modelo de transacciones: ¿qué arregla y qué no?
 
-Uso (desde la raíz del repo): uv run sesiones/02/lab-inferencia/restringido.py [--n 200]
+Uso (desde la raíz del repo): uv run sesiones/02/lab-inference/constrained_decoding.py [--rows 200]
 
-Genera --n filas dos veces:
+Genera --rows filas dos veces:
   libre:       como en la sesión 01, el modelo escribe lo que quiera.
   restringida: en cada paso se "enmascaran" (probabilidad cero) los caracteres que
                romperían el formato: la fecha debe existir y estar en el rango, el
@@ -17,15 +17,15 @@ from datetime import date, timedelta
 
 import torch
 
-from modelo import cargar, probabilidades
+from load_nanogpt import load, next_char_probs
 
-ap = argparse.ArgumentParser()
-ap.add_argument('--n', type=int, default=200)
-ap.add_argument('--temperatura', type=float, default=0.8)
-ap.add_argument('--nano', help='ruta a nanoGPT (por defecto AI4DATA/nanoGPT)')
-a = ap.parse_args()
+ap = argparse.ArgumentParser(description='Decodificación restringida con tu modelo de transacciones de la sesión 01.')
+ap.add_argument('--rows', type=int, default=200, help='filas a generar en cada modo')
+ap.add_argument('--temperature', type=float, default=0.8, help='temperatura de muestreo')
+ap.add_argument('--nanogpt-dir', help='ruta a nanoGPT (por defecto AI4DATA/nanoGPT)')
+args = ap.parse_args()
 torch.manual_seed(7)
-m, stoi, itos, datos = cargar('transacciones', *([a.nano] if a.nano else []))
+m, stoi, itos, datos = load('transacciones', *([args.nanogpt_dir] if args.nanogpt_dir else []))
 cat = json.loads((datos / 'catalogo.json').read_text())
 clientes, comercios, metodos = set(cat['clientes']), set(cat['comercios']), set(cat['metodos'])
 ini, fin = (date.fromisoformat(x) for x in cat['fechas'])
@@ -33,7 +33,7 @@ fechas = {(ini + timedelta(d)).isoformat() for d in range((fin - ini).days + 1)}
 DIG = set('0123456789')
 
 
-def de_lista(opciones):
+def one_of(opciones):
     """Siguiente carácter permitido si el campo debe ser una de estas cadenas."""
     def permitidos(hecho):
         sig = {o[len(hecho)] for o in opciones if o.startswith(hecho) and len(o) > len(hecho)}
@@ -41,30 +41,30 @@ def de_lista(opciones):
     return permitidos
 
 
-def entero(hecho):  # 1 a 2 dígitos, sin cero a la izquierda
+def integer(hecho):  # 1 a 2 dígitos, sin cero a la izquierda
     if not hecho:
         return DIG - {'0'}
     return (DIG if len(hecho) < 2 else set()) | {'FIN'}
 
 
-def decimal(hecho):  # dígitos . dos decimales
+def decimal_number(hecho):  # dígitos . dos decimales
     if '.' not in hecho:
         return DIG | ({'.'} if hecho else set()) if len(hecho) < 6 else {'.'}
     return DIG if len(hecho.split('.')[1]) < 2 else {'FIN'}
 
 
-CAMPOS = [de_lista(fechas), de_lista(clientes), de_lista(comercios), de_lista(metodos), entero, decimal, decimal]
+FIELDS = [one_of(fechas), one_of(clientes), one_of(comercios), one_of(metodos), integer, decimal_number, decimal_number]
 
 
 @torch.no_grad()
-def generar(n, restringir):
+def generate(n, restringir):
     filas, ids = [], [stoi['\n']]
     while len(filas) < n:
         campo, hecho, fila = 0, '', ''
         for _ in range(120):
-            _, p = probabilidades(m, ids, a.temperatura)
+            _, p = next_char_probs(m, ids, args.temperature)
             if restringir:
-                ok = CAMPOS[campo](hecho)
+                ok = FIELDS[campo](hecho)
                 fin_ = ',' if campo < 6 else '\n'
                 mask = torch.zeros_like(p)
                 for c in ok:
@@ -89,7 +89,7 @@ def generar(n, restringir):
     return filas
 
 
-def revisar(f):
+def check(f):
     p = next(csv.reader(io.StringIO(f)))
     if len(p) != 7:
         return {'forma': False}
@@ -110,9 +110,9 @@ def revisar(f):
 reglas = ['forma', 'cliente existe', 'comercio existe', 'método válido', 'fecha válida', 'total = cantidad × precio']
 res = {}
 for modo, r in (('libre', False), ('restringida', True)):
-    print(f'generando {a.n} filas · {modo}…', flush=True)
-    filas = generar(a.n, r)
-    res[modo] = (filas, [revisar(f) for f in filas])
+    print(f'generando {args.rows} filas · {modo}…', flush=True)
+    filas = generate(args.rows, r)
+    res[modo] = (filas, [check(f) for f in filas])
 
 print(f'\n{"regla":28} {"libre":>8} {"restringida":>12}')
 for k in reglas + ['pasa TODAS']:

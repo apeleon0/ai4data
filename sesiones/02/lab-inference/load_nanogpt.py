@@ -8,7 +8,7 @@ RAIZ = Path(__file__).resolve().parents[3]
 NANO = RAIZ.parent / 'nanoGPT'
 
 
-def cargar(nombre, nano=NANO):
+def load(nombre, nano=NANO):
     """Devuelve (modelo, stoi, itos, carpeta_de_datos). Usa tu ckpt; si no existe, el respaldo del repo."""
     nano = Path(nano).resolve()
     if not (nano / 'model.py').exists():
@@ -31,7 +31,7 @@ def cargar(nombre, nano=NANO):
 
 
 @torch.no_grad()
-def probabilidades(m, ids, temperatura=1.0):
+def next_char_probs(m, ids, temperatura=1.0):
     """Distribución del siguiente carácter: logits -> (÷ temperatura) -> softmax."""
     x = torch.tensor([ids[-m.config.block_size:]])
     logits, _ = m(x)

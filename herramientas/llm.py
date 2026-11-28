@@ -3,10 +3,10 @@
 Solo biblioteca estándar. Se configura con un archivo .env en la raíz del repo
 (copia .env.example a .env y edítalo). Las variables de entorno, si existen, ganan:
   LLM_BASE_URL  http://localhost:11434/v1 (Ollama) · https://api.openai.com/v1 · https://api.anthropic.com/v1
-  LLM_MODEL     qwen3:1.7b · gpt-6-luna · claude-haiku-5-5 · …
+  LLM_MODEL     bonsai-2:9b · gpt-6-luna · claude-haiku-5-5 · …
   LLM_API_KEY   la llave del proveedor (Ollama no la necesita)
   LLM_RAZONAMIENTO  none · low · medium · high, cuando el lab sí deja pensar al modelo.
-                Sin definir: el razonamiento por defecto del modelo. --sin-pensar siempre gana.
+                Sin definir: el razonamiento por defecto del modelo. --no-thinking siempre gana.
 Un script también puede llamar usar('openai') o usar('claude') para ir directo a ese
 proveedor con OPENAI_API_KEY o ANTHROPIC_API_KEY, sin tocar las LLM_* del .env.
 """
@@ -26,7 +26,7 @@ def _leer_env():
 
 _leer_env()
 BASE = os.environ.get('LLM_BASE_URL', 'http://localhost:11434/v1').rstrip('/')
-MODEL = os.environ.get('LLM_MODEL', 'qwen3:1.7b')
+MODEL = os.environ.get('LLM_MODEL', 'bonsai-2:9b')
 KEY = os.environ.get('LLM_API_KEY', '')
 RAZONAMIENTO = os.environ.get('LLM_RAZONAMIENTO', '').strip().lower()
 
@@ -46,7 +46,7 @@ def usar(proveedor, modelo=None):
     BASE, MODEL, KEY = base, modelo or modelo_def, llave
 
 
-def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True, herramientas=None):
+def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, think=True, tools=None):
     """Devuelve dict(texto, entrada, salida, segundos, avisos, fin, mensaje). `esquema`: JSON Schema de la respuesta.
 
     Cada proveedor acepta parámetros un poco distintos. Si uno los rechaza (error 400, o 501
@@ -59,22 +59,22 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, pensar=True,
       de Ollama en Mac contesta 501; las etiquetas -q4_K_M usan llama.cpp y sí lo aceptan).
     max_tokens es alto porque los modelos que razonan gastan tokens antes de contestar.
     En Ollama manda además su ventana (4,096 por defecto, prompt y respuesta juntos).
-    pensar=False pide no razonar (reasoning_effort=none; en qwen3 además agrega /no_think):
-    más rápido, a veces peor. Con pensar=True un modelo chico puede gastarse todos los tokens
+    think=False pide no razonar (reasoning_effort=none; en qwen3 además agrega /no_think):
+    más rápido, a veces peor. Con think=True un modelo chico puede gastarse todos los tokens
     razonando y no contestar: lo marca el aviso de 'fin' == 'length'.
-    herramientas: lista de herramientas en formato OpenAI; el mensaje crudo del modelo
+    tools: lista de herramientas en formato OpenAI; el mensaje crudo del modelo
     (con sus tool_calls, si pidió alguna) viene en r['mensaje'].
     """
-    if not pensar and 'qwen3' in MODEL.lower() and mensajes[-1].get('role') == 'user':
+    if not think and 'qwen3' in MODEL.lower() and mensajes[-1].get('role') == 'user':
         mensajes = mensajes[:-1] + [{**mensajes[-1], 'content': mensajes[-1]['content'] + ' /no_think'}]
     body = {'model': MODEL, 'messages': mensajes, 'max_tokens': max_tokens}
-    esfuerzo = 'none' if not pensar else RAZONAMIENTO  # pensar=True sin LLM_RAZONAMIENTO: lo que traiga el modelo
+    esfuerzo = 'none' if not think else RAZONAMIENTO  # think=True sin LLM_RAZONAMIENTO: lo que traiga el modelo
     if esfuerzo:
         body['reasoning_effort'] = esfuerzo
     if temperatura is not None:
         body['temperature'] = temperatura
-    if herramientas:
-        body['tools'] = herramientas
+    if tools:
+        body['tools'] = tools
     if esquema:
         body['response_format'] = {'type': 'json_schema',
                                    'json_schema': {'name': 'respuesta', 'strict': True, 'schema': esquema}}

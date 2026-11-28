@@ -51,7 +51,7 @@
             <div class="t-label accent">Pequeños · pesos abiertos</div>
             <h3>Los que descargas</h3>
             <p>Corren en tu laptop, tu servidor o tu warehouse. Cuantizados caben en poca memoria. Más torpes.</p>
-            <p class="ej">qwen3:1.7b<br>llama · gemma · gpt-oss</p>
+            <p class="ej">bonsai-2:9b<br>qwen · llama · gemma · gpt-oss</p>
           </div>
           <div data-step="2">
             <div class="t-label accent">Modelos de decisión · System One</div>
@@ -63,7 +63,7 @@
       notes: `
         <p>Tres familias. Frontera: los más capaces, los usas por API, pagas por token y tus datos salen de tu máquina. Haiku 5.5 o gpt-6-luna son de los chicos de esta familia, y aun así son enormes comparados con lo que corre en una laptop.</p>
         <p class="dir">[Clic.]</p>
-        <p>Pequeños de pesos abiertos: los descargas, como su qwen3. Corren donde tú quieras: tu laptop, tu servidor o dentro del warehouse. Cuantizados caben en poca memoria. El precio es que son más torpes.</p>
+        <p>Pequeños de pesos abiertos: los descargas, como su bonsai. Corren donde tú quieras: tu laptop, tu servidor o dentro del warehouse. Cuantizados caben en poca memoria. El precio es que son más torpes.</p>
         <p class="dir">[Clic.]</p>
         <p>Y una familia nueva: modelos de decisión, lo que algunos llaman System One. El primer ejemplo comercial es Jev, de TypeSafe. No generan texto: les haces una pregunta tipada y te regresan una etiqueta de una lista, un puntaje o una probabilidad. Los vamos a medir contra un LLM en la sesión siete.</p>`,
     },
@@ -114,7 +114,7 @@
         <p class="dir">[Clic.]</p>
         <p>Salida: lo que el modelo escribe. Casi siempre cuesta varias veces más que la entrada. El sábado vimos ocho dólares de entrada y cuarenta de salida.</p>
         <p class="dir">[Clic.]</p>
-        <p>Razonamiento: los tokens que el modelo piensa antes de contestar. Muchas veces no los ven, pero se cobran como salida. Lo vieron en la hora de instalación con qwen3 y --sin-pensar.</p>
+        <p>Razonamiento: los tokens que el modelo piensa antes de contestar. Muchas veces no los ven, pero se cobran como salida. Lo vieron en la hora de instalación con bonsai y --no-thinking.</p>
         <p class="dir">[Clic.]</p>
         <p>Caché: si mandas lo mismo una y otra vez, como unas instrucciones largas, algunos proveedores te lo cobran más barato.</p>
         <p class="dir">[Clic.]</p>

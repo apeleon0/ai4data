@@ -1,5 +1,5 @@
 // Act 2 · Inferencia por dentro, con el nanoGPT de la sesión 01: cómo nace un token, temperatura,
-// prefill/decode, y decodificación restringida. Números: sesiones/02/lab-inferencia (respaldo, 28 nov 2026).
+// prefill/decode, y decodificación restringida. Números: sesiones/02/lab-inference (respaldo, 28 nov 2026).
 (() => {
   Deck.css(`
     #s-nace-token .nt-flow { display: flex; align-items: center; gap: 18px; margin: 8px 0 44px; flex-wrap: wrap; }
@@ -152,14 +152,14 @@
       label: 'Lab · 12 min',
       particles: { shape: 'swarm', opacity: 0.12 },
       html: `
-        <div class="t-label">Lab · 12 minutos · sesiones/02/lab-inferencia</div>
+        <div class="t-label">Lab · 12 minutos · sesiones/02/lab-inference</div>
         <h2 class="t-title" style="margin-bottom:28px">Mira a tu modelo elegir</h2>
         ${Timer.html(12)}
         <div class="ls">
           <div>
-<pre class="code">uv run sesiones/02/lab-inferencia/siguiente.py
-uv run sesiones/02/lab-inferencia/siguiente.py --prompt "359+481="
-uv run sesiones/02/lab-inferencia/siguiente.py --prompt "99+99="</pre>
+<pre class="code">uv run sesiones/02/lab-inference/next_token.py
+uv run sesiones/02/lab-inference/next_token.py --prompt "359+481="
+uv run sesiones/02/lab-inference/next_token.py --prompt "99+99="</pre>
             <p class="t-small dim" style="margin-top:22px">Usa tu modelo de la sesión 01; si no lo tienes, el respaldo del repo.</p>
           </div>
           <ul>
@@ -169,7 +169,7 @@ uv run sesiones/02/lab-inferencia/siguiente.py --prompt "99+99="</pre>
           </ul>
         </div>`,
       notes: `
-        <p>Ahora ustedes, con su propio modelo. siguiente.py les imprime, paso a paso, los cinco caracteres más probables y luego muestrea la misma suma diez veces a tres temperaturas.</p>
+        <p>Ahora ustedes, con su propio modelo. next_token.py les imprime, paso a paso, los cinco caracteres más probables y luego muestrea la misma suma diez veces a tres temperaturas.</p>
         <p>Prueben 23 más 45, luego una de tres cifras, luego 99 más 99. Fíjense en qué paso duda y qué tan seguro está cuando se equivoca.</p>
         <p class="dir">[Clic en el cronómetro. Pedir que peguen en el chat la línea de "respuesta greedy" de 359+481.]</p>`,
     },
@@ -234,12 +234,12 @@ uv run sesiones/02/lab-inferencia/siguiente.py --prompt "99+99="</pre>
       label: 'Lab · 12 min',
       particles: { shape: 'swarm', opacity: 0.12 },
       html: `
-        <div class="t-label">Lab · 12 minutos · sesiones/02/lab-inferencia</div>
+        <div class="t-label">Lab · 12 minutos · sesiones/02/lab-inference</div>
         <h2 class="t-title" style="margin-bottom:28px">Restringe a tu modelo de transacciones</h2>
         ${Timer.html(12)}
         <div class="lr">
           <div>
-<pre class="code">uv run sesiones/02/lab-inferencia/restringido.py</pre>
+<pre class="code">uv run sesiones/02/lab-inference/constrained_decoding.py</pre>
             <p class="t-small dim" style="margin-top:22px">Genera 200 filas libres y 200 restringidas a fechas reales y al catálogo de clientes, comercios y métodos. Tarda un par de minutos.</p>
           </div>
           <ul>
@@ -249,7 +249,7 @@ uv run sesiones/02/lab-inferencia/siguiente.py --prompt "99+99="</pre>
           </ul>
         </div>`,
       notes: `
-        <p>Ahora restrinjan a su modelo de transacciones. restringido.py genera doscientas filas libres y doscientas restringidas: la fecha tiene que existir, el cliente, el comercio y el método tienen que estar en el catálogo, y los números tienen que tener forma de número. Luego las revisa con las mismas reglas de la semana pasada.</p>
+        <p>Ahora restrinjan a su modelo de transacciones. constrained_decoding.py genera doscientas filas libres y doscientas restringidas: la fecha tiene que existir, el cliente, el comercio y el método tienen que estar en el catálogo, y los números tienen que tener forma de número. Luego las revisa con las mismas reglas de la semana pasada.</p>
         <p class="dir">[Clic en el cronómetro.]</p>`,
     },
     {
@@ -282,7 +282,7 @@ uv run sesiones/02/lab-inferencia/siguiente.py --prompt "99+99="</pre>
       html: `
         ${Timer.html(10)}
         <p class="pa" style="font-size:120px;font-weight:500;letter-spacing:-0.03em;margin:0">Pausa</p>
-        <p class="t-small dim" style="margin-top:30px">Si te da tiempo: carga <span class="mono">caso/transacciones.csv</span> como tabla en tu Snowflake o Databricks.</p>`,
+        <p class="t-small dim" style="margin-top:30px">Si te da tiempo: carga <span class="mono">caso/transacciones.csv</span> como tabla <span class="mono">transacciones</span> en tu Databricks.</p>`,
       notes: `<p>Diez minutos. Si les da tiempo, suban el CSV del caso como tabla en su warehouse: lo usamos en el último lab.</p>`,
     },
   ]);

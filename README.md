@@ -23,8 +23,8 @@ Producir el análisis se volvió barato. Saber si es verdad, no. En este program
    cd ai4data
    uv sync
    ```
-4. Instala [Ollama](https://ollama.com/download) y descarga el modelo local del curso: `ollama pull qwen3:1.7b` (1.4 GB, cuantizado a 4 bits; corre en casi cualquier laptop). Si tu máquina tiene muy poca memoria: `ollama pull qwen3:0.6b` (523 MB).
-5. Copia `.env.example` a `.env`. Por defecto usa tu qwen3 local. Si prefieres no correr nada local, activa la opción de tu llave de OpenAI (`gpt-6-luna`) o de Anthropic (`claude-haiku-5-5`).
+4. Instala [Ollama](https://ollama.com/download) (0.40.6 o más nuevo) y descarga el modelo local del curso: `ollama pull bonsai-2:9b` (3.2 GB, pesos ternarios; razona y llama herramientas). Si tu máquina tiene poca memoria: `ollama pull bonsai-2:4b` (1.6 GB) y pon `LLM_MODEL=bonsai-2:4b` en tu `.env`.
+5. Copia `.env.example` a `.env`. Por defecto usa tu bonsai local. Si prefieres no correr nada local, activa la opción de tu llave de OpenAI (`gpt-6-luna`) o de Anthropic (`claude-haiku-5-5`).
 6. Prueba que todo funciona: `uv run sesiones/01/lab-tokens/tokens.py`
 
 Todos los comandos del curso se corren desde la carpeta `ai4data` con `uv run`, en una sola línea: funcionan igual en Windows (PowerShell o cmd), macOS y Linux.
@@ -45,6 +45,7 @@ Todos los comandos del curso se corren desde la carpeta `ai4data` con `uv run`, 
 | Sesión | Láminas | Labs |
 |---|---|---|
 | 01 · El LLM como instrumento de medición en datos | [h1sort.com/ai4data/01](https://h1sort.com/ai4data/01/) | [sesiones/01](sesiones/01/) |
+| 02 · Elegir modelo para datos: costo, contexto y exactitud | [h1sort.com/ai4data/02](https://h1sort.com/ai4data/02/) | [sesiones/02](sesiones/02/) |
 
 - `caso/`: los datos del caso (comercio ficticio) y el set dorado, con cada respuesta verificada en Python y SQL.
 - `herramientas/`: cliente mínimo para cualquier API compatible con OpenAI (Ollama, OpenAI, Anthropic) y el script que publica la copia web.
