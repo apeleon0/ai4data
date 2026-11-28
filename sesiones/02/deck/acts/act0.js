@@ -65,7 +65,7 @@
       html: `
         <div class="t-label">Sesión 02 · hora de instalación · opcional</div>
         <h2 class="t-title">Antes de empezar: tu modelo local</h2>
-        ${Timer.html(15)}
+        ${Timer.html()}
         <div class="in">
           <div><div class="n">01</div><h3>Actualiza el repo</h3><p><span class="mono">git pull</span> dentro de <span class="mono">AI4DATA/ai4data</span>. Hoy hay labs nuevos.</p></div>
           <div><div class="n">02</div><h3>Ollama + bonsai</h3><p>Instala Ollama y descarga <span class="mono">bonsai-2:9b</span>: 3.2 GB.</p></div>
@@ -166,8 +166,9 @@ git pull</pre>
 <pre class="code">uv run sesiones/02/lab-local-model/ask.py</pre>
             <div class="t-label accent" style="margin-top:34px">Sin razonar antes de contestar</div>
 <pre class="code">uv run sesiones/02/lab-local-model/ask.py --no-thinking</pre>
-            <div class="t-label accent" style="margin-top:34px">Con tu llave, para comparar</div>
-<pre class="code">uv run sesiones/02/lab-local-model/ask.py --claude</pre>
+            <div class="t-label accent" style="margin-top:34px">Con tu API key, para comparar</div>
+<pre class="code">uv run sesiones/02/lab-local-model/ask.py --claude
+uv run sesiones/02/lab-local-model/ask.py --openai</pre>
           </div>
           <div>
             <div class="t-label">Te imprime</div>
@@ -185,7 +186,7 @@ costo     $0: corre en tu máquina</pre>
       notes: `
         <p>Ahora lo mismo, pero desde Python: así es como lo van a usar todo el curso. ask.py manda una pregunta a su modelo local y les imprime la respuesta, cuántos tokens entraron y salieron, cuánto tardó y a qué velocidad.</p>
         <p>Córranlo dos veces: normal y con --no-thinking. bonsai genera tokens de razonamiento antes de contestar; sin pensar, contesta directo. Fíjense cuánto cambian los tokens de salida y el tiempo.</p>
-        <p>Si tienen llave, --claude o --openai hacen lo mismo contra la API, para que comparen velocidad.</p>
+        <p>Si tienen API key, --claude usa la de Anthropic y --openai la de OpenAI, la de ChatGPT: lo mismo, pero contra la API, para que comparen velocidad. Las llaves van en su punto env como ANTHROPIC_API_KEY y OPENAI_API_KEY.</p>
         <p class="dir">[Si alguien ve "No encuentro Ollama": abrir la app. Si ve "no tiene el modelo": ollama pull.]</p>`,
     },
     {
@@ -275,14 +276,18 @@ costo     $0: corre en tu máquina</pre>
           <ol>
             <li>Busca <b>Access tokens</b><small>Settings → Developer → Access tokens.</small></li>
             <li><b>Generate new token</b><small>Ponle nombre y vencimiento corto.</small></li>
-            <li>Cópialo en ese momento<small>No se vuelve a mostrar. Guárdalo en tu <span class="mono">.env</span>: nunca en el chat, nunca en git.</small></li>
+            <li>Cópialo en ese momento<small>No se vuelve a mostrar. Nunca en el chat, nunca en git.</small></li>
+            <li>Pégalo en tu <span class="mono">.env</span>:
+<pre class="code">DATABRICKS_HOST=https://dbc-…
+DATABRICKS_TOKEN=dapi…</pre>
+              <small>HOST: la dirección de tu workspace, completa, como la ves en el navegador. Vienen comentadas en <span class="mono">.env.example</span>.</small></li>
           </ol>
           <div><div class="shot"><img src="../assets/wh-databricks-3-token.jpg" alt="Pantalla de Access tokens en Databricks"></div>
             <div class="cap">Hoy no lo necesitas: el lab corre en el SQL Editor</div></div>
         </div>`,
       notes: `
         <p>Esto es opcional y hoy no lo necesitan: el lab corre en el SQL Editor del navegador. El token sirve para conectarse a Databricks desde código, desde Python o desde un agente.</p>
-        <p>Si lo generan: lo copian en ese momento, porque no se vuelve a mostrar, y lo guardan en su punto env. Un token es una contraseña: no va en el chat ni en git. Si se filtra, lo revocan en esta misma pantalla.</p>`,
+        <p>Si lo generan: lo copian en ese momento, porque no se vuelve a mostrar, y lo pegan en su punto env como DATABRICKS_TOKEN, junto con DATABRICKS_HOST, que es la dirección de su workspace: la que ven en el navegador. Son los nombres que usan las herramientas de Databricks. Un token es una contraseña: no va en el chat ni en git. Si se filtra, lo revocan en esta misma pantalla.</p>`,
     },
     {
       id: 'problemas',

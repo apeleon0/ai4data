@@ -82,6 +82,8 @@ if args.questions:
 def run_sql(db, sql):
     row = db.execute(sql).fetchone()
     v = row[0] if row else None
+    if v is None:
+        return None
     return float(v) if hasattr(v, 'as_integer_ratio') and not isinstance(v, (int, bool)) else (
         v if isinstance(v, (int, float)) else str(v))
 
@@ -90,7 +92,8 @@ if args.strategy == 'compute':
     sample_db = duckdb.connect()
     sample_db.execute(f"CREATE TABLE t AS SELECT * FROM (SELECT * FROM read_csv('{csv.as_posix()}')) LIMIT {args.rows}")
     table_csv = '\n'.join(lines[:args.rows + 1])
-    truths = {q['id']: run_sql(sample_db, q['sql']) for q in golden}
+    # Una suma sobre cero filas da NULL; para un analista, "vendido en marzo" sin filas de marzo es 0.
+    truths = {q['id']: (lambda v: 0 if v is None else v)(run_sql(sample_db, q['sql'])) for q in golden}
     if llm.es_local() and args.rows * 37 > 3500:
         print(f'  [aviso] {args.rows} filas ≈ {args.rows * 37:,} tokens: más de lo que Ollama ve por defecto (4,096). Te va a cortar la tabla.')
 else:
