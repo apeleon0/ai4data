@@ -3,12 +3,9 @@
 Clase de 3 horas, sábado 11:00. Contenido planeado: 2 h 40 (la sesión 02 se planeó en 3 h 23 y se pasó). Desde hoy, API: sin modelo local.
 
 ## Lo que viene de las sesiones 01 y 02 (de las transcripciones)
-- No se alcanzó en la 02: lab del warehouse (Databricks), memo y corridas por API. El lab del warehouse queda de tarea; el memo, 5 min en la apertura.
-- Fe de erratas para `repaso` (ninguna se dijo en clase):
-  1. Sesión 01: la pérdida, más baja es mejor (no "más cercana a 1").
-  2. Sesión 01: el costo de 100k filas: 100k × 37 = 3.7M tokens × $8/M ≈ $30 (corrigió Leo).
-  3. Sesión 02: 16 bits es *half precision*; 8 bits no es "media precisión".
-  4. Sesión 02: cambiar el primer carácter invalida el caché porque el valor guardado de cada token depende de todos los anteriores (el caché es por prefijo), no porque se "multiplique por todo".
+- No se alcanzó en la 02: lab del warehouse (Databricks), memo y corridas por API. El lab del warehouse queda de tarea; el memo, 3 min en `pendientes`.
+- **El hilo del curso** (lámina `agente`): en la sesión 01 Carlos definió un agente como un modelo de lenguaje con herramientas en un ciclo, con tres palabras a seguir: contexto, herramientas y evaluaciones. En la 02, después del lab de herramientas: "un sistema con un modelo de lenguaje en el corazón, en un loop, con acceso a herramientas para cumplir un objetivo". El diagrama reaparece como insignia abajo a la derecha (`agentBadge`) en las láminas que tocan una de las tres palabras, con la sesión que la profundiza: `anatomia` y `siguiente` (contexto → 04), `diccionario` (contexto → 08, modelo semántico), `adivino` (evaluaciones → 09, taxonomía de errores), `regla` (herramientas → 06, MCP), `oculto` (evaluaciones → 09 a 12).
+- La apertura cierra el Módulo 1 y abre el 2: `recuerda` → `modulo1` (una columna por sesión) → `agente` → `mapa` (seis módulos, cada uno una parte del agente). Se quitó la fe de erratas para darle ese tiempo al mapa. Lo único que se conserva: la precisión del caché por prefijo, dicha en las notas de `anatomia`, y el 97.7% corregido de filas válidas, en `modulo1`. Quedan sin decir: la pérdida (más baja es mejor), el costo de 100k filas (≈ $30) y que 16 bits es half precision.
 
 ## Orden de la clase
 Cuatro decisiones de pedagogía, todas con su lámina:
@@ -19,7 +16,7 @@ Cuatro decisiones de pedagogía, todas con su lámina:
 
 | # | Bloque | Tipo | Min |
 |---|---|---|---|
-| 1 | recuerda · repaso · fe de erratas · memos · hoy | apertura | 14 |
+| 1 | recuerda · Módulo 1 en una lámina · el agente · mapa del curso · memos · hoy | apertura | 18 |
 | 2 | El prompt es código: archivo, versión, hash, marcador. Anatomía con la **pregunta al final** (prefijo igual = caché) · el caso crece | teoría | 14 |
 | 3 | lab v0 | **lab** | 10 |
 | 4 | Lo que v0 adivinó · diccionario · lab v1 · v0 → v1 con predicción | teoría + **lab** | 24 |
@@ -29,7 +26,7 @@ Cuatro decisiones de pedagogía, todas con su lámina:
 | 7 | Seis preguntas que v3 nunca vio, en vivo · de 100% a 83% | cierre del argumento | 9 |
 | 8 | compare_prompts · entregable · siguiente (RAG) | cierre | 13 |
 
-Total planeado 2 h 28 con pausa (suma de los `time` del deck): quedan ~30 min de holgura para preguntas y labs que se alargan.
+Total planeado 2 h 31 con pausa (suma de los `time` del deck): quedan ~30 min de holgura para preguntas y labs que se alargan.
 
 ## Números (5 dic, Haiku 5.5 por el endpoint compatible, 12 preguntas × 3 corridas, $0.10 / $0.50 por millón)
 | Prompt | Exactitud | Claras | Preguntó si era ambigua | Preguntó de más | Escogió en silencio | Consenso | Costo por respuesta | Latencia | Tokens de entrada |

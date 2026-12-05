@@ -38,6 +38,7 @@
       time: 300,
       particles: { shape: 'scatter', opacity: 0.14 },
       html: `
+        ${agentBadge('evaluaciones', '→ Sesión 09 · errores')}
         <div class="t-label">v0 · Haiku 5.5 · 3 corridas</div>
         <h2 class="t-title">Sin diccionario, el modelo adivina</h2>
         <div class="ad">
@@ -57,7 +58,8 @@
         <p class="dir">[Clic.]</p>
         <p>S08: clientes activos según Marketing. Dos de tres veces contó a cualquiera que hubiera comprado: 117. Marketing dice tres compras o más: 90. El modelo no tiene forma de saber qué dijo Marketing.</p>
         <p class="dir">[Clic.]</p>
-        <p>Y mi favorita, S03: acertó. Pero vean el SQL: busca 'crédito', 'TC', 'TCR'. Está adivinando valores que no existen y le atinó porque uno de sus intentos era TDC. Correcto por suerte también cuenta como correcto en el marcador; por eso leemos el SQL.</p>`,
+        <p>Y mi favorita, S03: acertó. Pero vean el SQL: busca 'crédito', 'TC', 'TCR'. Está adivinando valores que no existen y le atinó porque uno de sus intentos era TDC. Correcto por suerte también cuenta como correcto en el marcador; por eso leemos el SQL.</p>        <p class="dir">[La esquina: evaluaciones. Leer el SQL de las que fallan y nombrar el error es lo que en la sesión 09 se vuelve una taxonomía de errores.]</p>
+      `,
     },
     {
       id: 'diccionario',
@@ -65,6 +67,7 @@
       time: 240,
       particles: { shape: 'helix', opacity: 0.18 },
       html: `
+        ${agentBadge('contexto', '→ Sesión 08 · modelo semántico')}
         <div class="t-label">caso/diccionario.md · lo que v1 agrega</div>
         <h2 class="t-title">El diccionario: qué significa cada cosa</h2>
         <div class="dc">
@@ -83,7 +86,8 @@
         <p>v1 le agrega el diccionario. Y el diccionario de nuestro caso es como los de verdad: cada área definió sus métricas. Revenue: Finanzas sin IVA, Comercial con IVA.</p>
         <p class="dir">[Clic.] Cliente activo: Finanzas, que compró en el último trimestre; Marketing, tres compras o más en el semestre.</p>
         <p class="dir">[Clic.] Pago con tarjeta: Finanzas cuenta crédito y débito; Riesgo, solo crédito. Esta es la del sábado, la del warehouse que contaba SPEI como tarjeta.</p>
-        <p class="dir">[Clic.] Y lo básico: qué es cada columna, que total trae IVA, qué es TDC. Lo que v0 tuvo que adivinar.</p>`,
+        <p class="dir">[Clic.] Y lo básico: qué es cada columna, que total trae IVA, qué es TDC. Lo que v0 tuvo que adivinar.</p>        <p class="dir">[La esquina: contexto. Este diccionario es la versión casera de lo que en la sesión 08 los productos del warehouse llaman modelo semántico.]</p>
+      `,
     },
     {
       id: 'lab-v1',

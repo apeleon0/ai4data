@@ -60,6 +60,7 @@
       time: 240,
       particles: { shape: 'pages', opacity: 0.12 },
       html: `
+        ${agentBadge('contexto', '→ Sesión 04 · RAG')}
         <div class="t-label">Tokens de entrada medidos por respuesta · Haiku 5.5</div>
         <h2 class="t-title">Anatomía de un prompt para datos</h2>
         <div class="an">
@@ -80,11 +81,12 @@
         <p class="dir">[Clic.] Luego ejemplos resueltos: 440.</p>
         <p class="dir">[Clic.] Y una regla para la ambigüedad: 410.</p>
         <p class="dir">[Clic.]</p>
-        <p>Todo esto es idéntico en cada llamada. Es el prefijo, y regresando a la fe de erratas: el caché funciona por prefijo. Por eso va arriba.</p>
+        <p>Todo esto es idéntico en cada llamada. Es el prefijo. Y una precisión sobre el sábado: el caché es por prefijo porque lo que se guarda de cada token depende de todos los anteriores. Si cambias el primer carácter cambia todo lo que sigue; si cambias sólo el final, todo lo de arriba se reusa. Por eso va arriba.</p>
         <p class="dir">[Clic.]</p>
         <p>Lo único que cambia es la pregunta, y va al final. Si la ponen al principio, cada llamada rompe el caché.</p>
         <p class="dir">[Clic.]</p>
-        <p>Y el formato de salida no lo pedimos por favor en el texto: va como JSON Schema, y la máscara de la decodificación restringida, la del sábado, lo hace cumplir.</p>`,
+        <p>Y el formato de salida no lo pedimos por favor en el texto: va como JSON Schema, y la máscara de la decodificación restringida, la del sábado, lo hace cumplir.</p>        <p class="dir">[La esquina: contexto. Todo lo de hoy es esa parte del agente; en la sesión 04 el contexto deja de caber y lo recuperamos.]</p>
+      `,
     },
     {
       id: 'archivo',

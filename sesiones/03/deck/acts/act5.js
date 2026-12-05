@@ -146,6 +146,7 @@
       time: 360,
       particles: { shape: 'ask', opacity: 0.28 },
       html: `
+        ${agentBadge('herramientas', '→ Sesión 06 · tu MCP')}
         <div class="t-label">v3 · la regla y el schema</div>
         <h2 class="t-title">Preguntar en lugar de escoger</h2>
         <div class="rg">
@@ -164,7 +165,8 @@
         <p>Ahora la mía, para comparar con las suyas. v3 agrega una regla: si la métrica tiene dos definiciones y la pregunta no dice cuál, no escojas, pregunta, y nombra las dos.</p>
         <p class="dir">[Clic.] Y el contrapeso: si la pregunta ya dice el área o el cálculo, no preguntes. Un modelo que pregunta todo es tan inútil como uno que no pregunta nunca.</p>
         <p class="dir">[Clic.]</p>
-        <p>Y lo importante: la salida. Ya no es solo SQL. El schema tiene un campo action con dos valores: sql o ask, preguntar. Es decodificación restringida, lo del sábado: le damos al modelo una salida legal que antes no existía. Sin ese campo, la única forma de responder era un número.</p>`,
+        <p>Y lo importante: la salida. Ya no es solo SQL. El schema tiene un campo action con dos valores: sql o ask, preguntar. Es decodificación restringida, lo del sábado: le damos al modelo una salida legal que antes no existía. Sin ese campo, la única forma de responder era un número.</p>        <p class="dir">[La esquina: herramientas. Darle al modelo una segunda jugada legal, preguntar, es el mismo mecanismo con el que un agente escoge una herramienta. En la sesión 06 las herramientas son de verdad, en su servidor MCP.]</p>
+      `,
     },
     {
       id: 'lab-v3',
@@ -247,6 +249,7 @@ uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
       time: 300,
       particles: { shape: 'fork', opacity: 0.14 },
       html: `
+        ${agentBadge('evaluaciones', '→ Sesiones 09 a 12')}
         <div class="t-label">Set oculto · Haiku 5.5 · 6 preguntas × 3 corridas, dos tandas</div>
         <h2 class="t-title">De 100% a 83%</h2>
         <div class="sx">
@@ -263,7 +266,8 @@ uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
         <p class="dir">[Clic.] Y la buena: "¿qué mes fue el mejor?". ¿Por monto o por número de transacciones? Dan meses distintos, junio y febrero. No está en el diccionario, la regla no la cubre, y escogió monto las seis veces, en dos tandas, sin decirlo.</p>
         <p class="dir">[Clic.]</p>
         <p>Esta es la lección de evaluación más importante del curso, y la vamos a repetir en la sesión nueve: una regla cubre la ambigüedad que anticipaste. La que no anticipaste la escoge el modelo, en silencio. Por eso el proyecto final se califica con un set oculto. Y por eso su entregable lleva una pregunta suya, nueva.</p>
-        <p class="dir">[Si los números en vivo salieron distintos, decirlo: es otra corrida y otro día; lo que importa es la forma.]</p>`,
+        <p class="dir">[Si los números en vivo salieron distintos, decirlo: es otra corrida y otro día; lo que importa es la forma.]</p>        <p class="dir">[La esquina: evaluaciones. Set conocido contra set oculto es la idea central del Módulo 5, y así se califica el proyecto final.]</p>
+      `,
     },
   ]);
 })();

@@ -91,6 +91,7 @@ uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
       time: 120,
       particles: { shape: 'cache', opacity: 0.14 },
       html: `
+        ${agentBadge('contexto', '→ Sesión 04 · RAG')}
         <div class="t-label">Sesión 04 · Introducción a RAG con LLMs para datos</div>
         <h2 class="t-title">Lo que sigue</h2>
         <div class="sg">
