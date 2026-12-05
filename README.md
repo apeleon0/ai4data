@@ -46,8 +46,9 @@ Todos los comandos del curso se corren desde la carpeta `ai4data` con `uv run`, 
 |---|---|---|
 | 01 · El LLM como instrumento de medición en datos | [h1sort.com/ai4data/01](https://h1sort.com/ai4data/01/) | [sesiones/01](sesiones/01/) |
 | 02 · Elegir modelo para datos: costo, contexto y exactitud | [h1sort.com/ai4data/02](https://h1sort.com/ai4data/02/) | [sesiones/02](sesiones/02/) |
+| 03 · LLMs vía chat e ingeniería de prompts para datos | (pronto) | [sesiones/03](sesiones/03/) |
 
-- `caso/`: los datos del caso (comercio ficticio) y el set dorado, con cada respuesta verificada en Python y SQL.
+- `caso/`: los datos del caso (comercio ficticio: transacciones, clientes y su diccionario) y los sets dorados, con cada respuesta verificada en Python y SQL.
 - `herramientas/`: cliente mínimo para cualquier API compatible con OpenAI (Ollama, OpenAI, Anthropic) y el script que publica la copia web.
 - `web/`: la fuente de [h1sort.com/ai4data](https://h1sort.com/ai4data/). La copia del sitio vive en h1sort-website; se actualiza con `herramientas/publicar.py`.
 

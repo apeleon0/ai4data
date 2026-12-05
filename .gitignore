@@ -227,5 +227,6 @@ sesiones/*/lab-marcador/marcador_v0.json
 *.csv
 !caso/*.csv
 sesiones/02/lab-answer-strategies/results/
+sesiones/03/lab-prompts/results/
 .DS_Store
 sesiones/*/references/
