@@ -23,7 +23,7 @@
     #s-caso .cs p { font-size: 29px; color: var(--dim); line-height: 1.38; margin: 0 0 14px; }
     #s-caso .cs .big { font-size: 72px; margin: 6px 0; color: var(--fg); }
 
-    #s-lab-v0 .lb { display: grid; grid-template-columns: 1fr 640px; gap: 56px; }
+    #s-lab-v0 .lb { display: grid; grid-template-columns: minmax(0, 1fr) 640px; gap: 56px; }
     #s-lab-v0 pre.code { font-size: 22px; }
     #s-lab-v0 ul { margin: 0; padding-left: 36px; }
     #s-lab-v0 li { font-size: 29px; line-height: 1.35; margin-bottom: 16px; }
@@ -160,21 +160,25 @@ Primeras filas (CSV):
         <div class="lb">
           <div>
             <div class="t-label accent">En tu .env</div>
-<pre class="code">ANTHROPIC_API_KEY=tu-llave
-ANTHROPIC_PRECIO_ENTRADA=0.10
-ANTHROPIC_PRECIO_SALIDA=0.50</pre>
+<pre class="code">LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_MODEL=anthropic/claude-haiku-5.5
+LLM_API_KEY=tu-llave
+LLM_PRECIO_ENTRADA=0.10
+LLM_PRECIO_SALIDA=0.50</pre>
             <div class="t-label accent" style="margin-top:30px">Corre</div>
-<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v0 --claude --trace</pre>
+<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v0 --trace</pre>
           </div>
           <ul>
             <li><b>12 preguntas × 2 corridas.</b> Las de asterisco son ambiguas.</li>
             <li><b>Mira el SQL</b> de las que fallan: ¿qué adivinó?</li>
-            <li><b>¿Sin llave?</b> <span class="mono">--openai</span> con la tuya, o sigue mi pantalla.</li>
+            <li><b>¿Sin llave?</b> Sigue mi pantalla. Con llave propia de OpenAI: <span class="mono">--openai</span>.</li>
             <li><b>Ver el prompt:</b> <span class="mono">--prompt v0 --show</span></li>
           </ul>
         </div>`,
       notes: `
-        <p>Primer lab. En su punto env: su llave de Anthropic y los precios de Haiku 5.5, diez centavos de dólar por millón de entrada y cincuenta de salida. Y corren v0 con --trace, para ver el SQL.</p>
+        <p>Primer lab. Hoy no necesitan tarjeta: pego en el chat una llave de OpenRouter para la clase. OpenRouter es una sola llave para muchos modelos de muchos proveedores; por eso el nombre del modelo lleva el proveedor adelante, anthropic barra claude-haiku-5.5. Es el mismo Haiku, al mismo precio: diez centavos de dólar por millón de entrada y cincuenta de salida.</p>
+        <p>En su punto env, las cinco líneas, y corren v0 sin --claude, con --trace para ver el SQL. Una corrida completa cuesta menos de un centavo.</p>
+        <p class="dir">[Pegar la llave en el chat de Zoom, nunca en una lámina ni en el repo. Rotarla al terminar la clase.]</p>
         <p>Doce preguntas, dos corridas cada una; con la API tarda menos de un minuto. Fíjense en las que fallan: qué adivinó el modelo.</p>
         <p class="dir">[Clic en el cronómetro. Correrlo yo en pantalla con --runs 3. Si alguien no tiene llave: que siga mi pantalla.]</p>`,
     },

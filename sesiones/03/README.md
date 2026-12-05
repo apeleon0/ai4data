@@ -18,6 +18,7 @@ Módulo 2 · LLMs vía Chat y RAG para Datos.
 - `caso/clientes.csv`: 120 clientes con `region`, `segmento` y `fecha_alta`. Se une a `transacciones` por `cliente`.
 - `caso/diccionario.md`: qué significa cada columna y cada métrica. Tres métricas tienen **dos definiciones**, una por área: revenue (con o sin IVA), cliente activo y pago con tarjeta.
 - `caso/set_dorado_03.jsonl`: 12 preguntas. 8 son claras; 4 son ambiguas y guardan la respuesta de cada definición. Las genera y verifica `caso/generar_clientes.py` (Python y SQL deben coincidir).
+- `caso/set_oculto_03.jsonl`: 6 preguntas que v3 no vio cuando se escribió (3 claras, 3 ambiguas). Repite la prueba de clase con `uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --runs 3 --golden caso/set_oculto_03.jsonl`.
 
 ## Lab · el prompt es código
 Cada versión es un archivo en `lab-prompts/prompts/`. Léelas en orden; cada una agrega una sola cosa:

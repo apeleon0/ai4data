@@ -3,12 +3,15 @@
 Solo biblioteca estándar. Se configura con un archivo .env en la raíz del repo
 (copia .env.example a .env y edítalo). Las variables de entorno, si existen, ganan:
   LLM_BASE_URL  http://localhost:11434/v1 (Ollama) · https://api.openai.com/v1 · https://api.anthropic.com/v1
-  LLM_MODEL     bonsai-2:9b · gpt-6-luna · claude-haiku-5-5 · …
+                · https://openrouter.ai/api/v1
+  LLM_MODEL     bonsai-2:9b · gpt-6-luna · claude-haiku-5-5 · anthropic/claude-haiku-5.5 (OpenRouter) · …
   LLM_API_KEY   la llave del proveedor (Ollama no la necesita)
   LLM_RAZONAMIENTO  none · low · medium · high, cuando el lab sí deja pensar al modelo.
                 Sin definir: el razonamiento por defecto del modelo. --no-thinking siempre gana.
 Un script también puede llamar usar('openai') o usar('claude') para ir directo a ese
 proveedor con OPENAI_API_KEY o ANTHROPIC_API_KEY, sin tocar las LLM_* del .env.
+OpenRouter (desde la sesión 03) va por las LLM_*: una sola llave para muchos modelos, y el
+nombre lleva el proveedor adelante, p. ej. anthropic/claude-haiku-5.5 u openai/gpt-6-luna.
 """
 import json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
@@ -66,6 +69,9 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, think=True, 
     razonando y no contestar: lo marca el aviso de 'fin' == 'length'.
     tools: lista de herramientas en formato OpenAI; el mensaje crudo del modelo
     (con sus tool_calls, si pidió alguna) viene en r['mensaje'].
+    OpenRouter reparte cada llamada entre varios proveedores del mismo modelo, y no todos
+    respetan json_schema. Con esquema se pide provider.require_parameters, que solo usa los
+    que sí; si ninguno lo cumple, se reintenta sin esa preferencia y se deja un aviso.
     """
     if not think and 'qwen3' in MODEL.lower() and mensajes[-1].get('role') == 'user':
         mensajes = mensajes[:-1] + [{**mensajes[-1], 'content': mensajes[-1]['content'] + ' /no_think'}]
@@ -80,16 +86,21 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, think=True, 
     if esquema:
         body['response_format'] = {'type': 'json_schema',
                                    'json_schema': {'name': 'respuesta', 'strict': True, 'schema': esquema}}
+        if es_openrouter():
+            body['provider'] = {'require_parameters': True}
     avisos, t0 = [], time.time()
     for _ in range(5):
         try:
             r = _post(body)
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (400, 501):
+            if e.code not in (400, 404, 501) or (e.code == 404 and 'provider' not in body):
                 raise
             msg = e.read().decode(errors='replace').lower()
-            if 'temperature' in body and 'temperature' in msg:
+            if 'provider' in body and e.code == 404:
+                body.pop('provider'); avisos.append(f'OpenRouter no encontró un proveedor de {MODEL} que respete el esquema: '
+                                                    'pruebo sin exigirlo (la respuesta puede no seguirlo)')
+            elif 'temperature' in body and 'temperature' in msg:
                 body.pop('temperature'); avisos.append(f'{MODEL} no acepta esa temperatura: uso la suya por defecto')
             elif 'max_tokens' in body and 'max_tokens' in msg:
                 body['max_completion_tokens'] = body.pop('max_tokens')
@@ -116,7 +127,11 @@ def chat(mensajes, esquema=None, temperatura=None, max_tokens=4000, think=True, 
 
 
 def es_local():
-    return 'localhost' in BASE or '127.0.0.1' in BASE
+    return ('localhost' in BASE or '127.0.0.1' in BASE) and not es_openrouter()
+
+
+def es_openrouter():
+    return 'openrouter.ai' in BASE
 
 
 def _post(body):

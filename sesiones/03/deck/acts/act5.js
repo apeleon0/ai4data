@@ -23,8 +23,8 @@
     #s-regla pre.code { font-size: 21px; white-space: pre-wrap; }
     #s-regla ul.bullets li { font-size: 31px; }
 
-    #s-lab-v3 .lb { display: grid; grid-template-columns: 1fr 640px; gap: 56px; }
-    #s-lab-v3 pre.code { font-size: 22px; }
+    #s-lab-v3 .lb { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 56px; }
+    #s-lab-v3 pre.code { font-size: 22px; white-space: pre-wrap; word-break: break-all; }
     #s-lab-v3 ul { margin: 0; padding-left: 36px; }
     #s-lab-v3 li { font-size: 29px; line-height: 1.35; margin-bottom: 16px; }
     #s-tu-regla .lb { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 56px; }
@@ -128,7 +128,7 @@
               <li>En el encabezado: <span class="mono">output: sql_or_ask</span>. Ahora el modelo puede contestar <span class="mono">action: "ask"</span>.</li>
               <li>Agrega <b>tus</b> instrucciones: cuándo preguntar y cuándo no.</li>
             </ul>
-<pre class="code" style="margin-top:22px">uv run sesiones/03/lab-prompts/score_prompt.py --prompt sesiones/03/lab-prompts/prompts/mio.md --claude</pre>
+<pre class="code" style="margin-top:22px">uv run sesiones/03/lab-prompts/score_prompt.py --prompt sesiones/03/lab-prompts/prompts/mio.md</pre>
           </div>
           <ul>
             <li><b>Dos números:</b> que pregunte en las ambiguas y no pregunte en las claras.</li>
@@ -180,20 +180,21 @@
         ${Timer.html(8)}
         <div class="lb">
           <div>
-<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --claude --runs 3
+<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --runs 3
 uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
             <div class="t-label accent" style="margin-top:30px">¿Y otro modelo?</div>
-<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --claude --model claude-sonnet-5-5</pre>
+<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --model anthropic/claude-sonnet-5.5</pre>
           </div>
           <ul>
             <li><b>Preguntó si era ambigua:</b> lo que buscamos, 100%.</li>
             <li><b>Preguntó de más:</b> lo que no queremos, 0%.</li>
             <li><b>Lee las aclaraciones:</b> ¿se entienden?</li>
+            <li><b>Costo de Sonnet:</b> agrega <span class="mono">--price-in 2 --price-out 10</span></li>
           </ul>
         </div>`,
       notes: `
         <p>Corran v3 con tres corridas, y la tabla: su mio.md queda en la misma tabla, junto al mío. Dos números que se jalan en direcciones contrarias: que pregunte en las ambiguas y que no pregunte en las claras. Y lean las aclaraciones: una pregunta mal hecha también es un error.</p>
-        <p>Quien tenga tiempo, lo mismo con Sonnet: mismo prompt, otro modelo.</p>
+        <p>Quien tenga tiempo, lo mismo con Sonnet: mismo prompt, otro modelo. Por OpenRouter cuesta veinte veces Haiku; con --price-in 2 --price-out 10 el marcador lo cobra bien. Con la llave de la clase, mejor que lo corra uno solo y lo comparta.</p>
         <p class="dir">[Clic en el cronómetro. Correrlo yo en pantalla.]</p>`,
     },
     {
@@ -234,14 +235,13 @@ uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
           <li data-step="1">Estas seis no estaban en mi cabeza cuando escribí v3. Tres claras, tres ambiguas.</li>
           <li data-step="2"><b>Predicción al chat:</b> ¿cuánto saca v3 aquí?</li>
         </ul>
-<pre class="code" data-step="3" style="margin-top:34px;max-width:1500px">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --claude --runs 3 \\
-  --golden sesiones/03/references/set_oculto_03.jsonl</pre>`,
+<pre class="code" data-step="3" style="margin-top:34px;font-size:21px">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v3 --runs 3 --golden caso/set_oculto_03.jsonl</pre>`,
       notes: `
         <p>Ahora, cuidado con este cien por ciento. Las doce preguntas las escribí yo, el mismo que escribió el prompt. La regla habla justo de las métricas que puse en el diccionario. Le enseñé el examen.</p>
         <p class="dir">[Clic.]</p>
-        <p>Así que tengo seis preguntas más que no están en el repo. Tres claras y tres ambiguas.</p>
+        <p>Así que escribí seis preguntas más, después, sin ajustar el prompt. Tres claras y tres ambiguas. Están en el repo para que cualquiera repita la prueba.</p>
         <p class="dir">[Clic.] Predicción al chat: ¿cuánto saca v3 con preguntas que nunca vio?</p>
-        <p class="dir">[Clic. Correr en vivo desde mi máquina; el archivo está solo en mi copia, en sesiones/03/references/. Mientras corre, leer las seis preguntas en voz alta.]</p>`,
+        <p class="dir">[Clic. Correr en vivo. El archivo está en caso/set_oculto_03.jsonl: "oculto" porque v3 no lo vio al escribirse, no porque sea secreto. Cualquiera puede repetir la prueba. Mientras corre, leer las seis preguntas en voz alta, y que lo corran ellos también.]</p>`,
     },
     {
       id: 'oculto',

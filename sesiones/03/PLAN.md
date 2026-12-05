@@ -46,7 +46,7 @@ Lo que cuenta cada salto:
 - **Cuidado al presentar v3:** 100% con 12 preguntas que el autor del prompt conocía. Por eso las láminas `cuidado` y `oculto`.
 
 ## Set oculto (5 dic, Haiku 5.5, 6 preguntas × 3 corridas)
-Vive solo en la copia de Carlos: `sesiones/03/references/set_oculto_03.jsonl` (la carpeta está en .gitignore). Se corre con `--golden sesiones/03/references/set_oculto_03.jsonl`.
+`caso/set_oculto_03.jsonl`, público desde el 5 dic para que los alumnos puedan repetir la prueba: "oculto" quiere decir que v3 no lo vio al escribirse. Se corre con `--golden caso/set_oculto_03.jsonl`. El set oculto del proyecto final es otro y ese sí no se publica.
 
 | Prompt | Exactitud | Claras | Preguntó si era ambigua | Preguntó de más |
 |---|---|---|---|---|
@@ -61,13 +61,15 @@ Vive solo en la copia de Carlos: `sesiones/03/references/set_oculto_03.jsonl` (l
 ## Verificado
 - Llave de Anthropic del curso (5 dic): `/v1/models` lista haiku-5-5, sonnet-5-5, opus-5-5 y fable-5-2, entre otros; las tres primeras contestan. Endpoints de admin (`organizations/users`, `invites`, `api_keys`): 401, no es llave de admin.
 - Haiku 5.5 acepta por el endpoint compatible: JSON Schema (`response_format`) y el turno `tool` (cierra el pendiente de la sesión 02).
+- OpenRouter (desde el 5 dic, por las `LLM_*`): `herramientas/llm.py` pide `provider.require_parameters` cuando hay esquema, para que solo se usen proveedores que respetan json_schema (v3 depende de `action: "ask"`); si ninguno lo cumple (404), reintenta sin esa preferencia y avisa. Probado contra un servidor de prueba, no contra OpenRouter.
 - Identificadores en inglés (regla del repo): encabezado del prompt `version` / `output` / `notes`, huecos `{{schema}}` / `{{rows}}` / `{{dictionary}}`, schema `action` (`sql` | `ask`) / `sql` / `clarification`.
 - `tiktoken` baja su vocabulario la primera vez; sin red, `--show` cuenta caracteres en lugar de tokens.
 
 ## Pendiente antes de clase
 - [x] Láminas (deck/, motor de la sesión 02, fondos nuevos en deck/fields.js). Copia sin notas publicada como artifact el 5 dic; falta la copia en h1sort-website (`public/ai4data/03/`).
-- [ ] Copiar `set_oculto_03.jsonl` (enviado por chat el 5 dic) a `sesiones/03/references/` en la laptop de la clase y correrlo una vez antes.
-- [ ] Correr v3 con `--model claude-sonnet-5-5` para tener el dato si alguien pregunta.
+- [ ] Correr el set oculto una vez antes de clase por OpenRouter (`--golden caso/set_oculto_03.jsonl`).
+- [ ] Con la llave de OpenRouter: `score_prompt.py --prompt v3 --questions S09,S03 --runs 1`. S09 debe decir PREGUNTA, sin avisos. Si aparece "OpenRouter no encontró un proveedor…", la demo de v3 va con la llave directa de Anthropic (`--claude`).
+- [ ] Tope de crédito en la llave de OpenRouter; rotarla al terminar la clase.
 - [ ] Probar en claude.ai y en ChatGPT la demo sin llave: pegar esquema + diccionario y preguntar S09.
 - [ ] Rotar la llave que se compartió por chat el 5 dic.
 

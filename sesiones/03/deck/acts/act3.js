@@ -13,7 +13,8 @@
     #s-diccionario .dc .d { font-size: 27px; line-height: 1.35; margin: 0 0 18px; }
     #s-diccionario .dc .d b { display: block; font-family: var(--mono); font-size: 20px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; font-weight: 400; }
 
-    #s-lab-v1 .lb { display: grid; grid-template-columns: 1fr 640px; gap: 56px; }
+    #s-lab-v1 .lb { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 56px; }
+    #s-lab-v1 pre.code { white-space: pre-wrap; word-break: break-all; }
     #s-lab-v1 pre.code { font-size: 22px; }
     #s-lab-v1 ul { margin: 0; padding-left: 36px; }
     #s-lab-v1 li { font-size: 29px; line-height: 1.35; margin-bottom: 16px; }
@@ -104,7 +105,7 @@
             <div class="t-label accent">¿Qué cambió?</div>
 <pre class="code">git diff --no-index sesiones/03/lab-prompts/prompts/v0.md sesiones/03/lab-prompts/prompts/v1.md</pre>
             <div class="t-label accent" style="margin-top:30px">Corre y compara</div>
-<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v1 --claude --trace
+<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt v1 --trace
 uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
           </div>
           <ul>

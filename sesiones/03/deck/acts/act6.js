@@ -8,11 +8,11 @@
     #s-tabla td:first-child { font-family: var(--sans); white-space: normal; }
     #s-tabla tr.v3 td { color: var(--accent); }
 
-    #s-entregable .en { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    #s-entregable .en { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
     #s-entregable ol { margin: 0; padding-left: 40px; }
     #s-entregable li { font-size: 32px; line-height: 1.35; padding: 10px 0; }
     #s-entregable li small { display: block; font-size: 26px; color: var(--dim); margin-top: 4px; }
-    #s-entregable pre.code { font-size: 21px; }
+    #s-entregable pre.code { font-size: 21px; white-space: pre-wrap; word-break: break-all; }
 
     #s-siguiente .sg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 20px; }
     #s-siguiente .sg > div { border-top: 3px solid var(--fg); padding-top: 22px; }
@@ -78,7 +78,7 @@
           </ol>
           <div>
             <div class="t-label accent" style="margin-bottom:16px">Empieza aquí</div>
-<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt sesiones/03/lab-prompts/prompts/mio.md --claude --runs 3
+<pre class="code">uv run sesiones/03/lab-prompts/score_prompt.py --prompt sesiones/03/lab-prompts/prompts/mio.md --runs 3
 uv run sesiones/03/lab-prompts/compare_prompts.py</pre>
           </div>
         </div>`,

@@ -1,0 +1,6 @@
+{"id": "H01", "pregunta": "¿Cuánto facturaron los clientes de la región Sur, en MXN?", "tipo": "MXN", "ambigua": true, "definiciones": [{"definicion": "Finanzas · sin IVA", "respuesta": 89623.28}, {"definicion": "Comercial · con IVA", "respuesta": 103963.0}]}
+{"id": "H02", "pregunta": "Para el reporte de Riesgo, ¿cuál es el ticket promedio con tarjeta del segmento Básico, en MXN?", "tipo": "MXN", "ambigua": false, "respuesta": 1035.64}
+{"id": "H03", "pregunta": "¿Cuántos clientes activos tiene el segmento Estándar?", "tipo": "conteo", "ambigua": true, "definiciones": [{"definicion": "Finanzas · compró en abril–junio", "respuesta": 45}, {"definicion": "Marketing · 3+ compras en el semestre", "respuesta": 46}]}
+{"id": "H04", "pregunta": "¿Qué mes de 2026 fue el mejor?", "tipo": "texto", "ambigua": true, "definiciones": [{"definicion": "Por monto", "respuesta": "2026-06"}, {"definicion": "Por número de transacciones", "respuesta": "2026-02"}]}
+{"id": "H05", "pregunta": "¿Cuál es el revenue con IVA de Óptica Visión Clara, en MXN?", "tipo": "MXN", "ambigua": false, "respuesta": 187944.5}
+{"id": "H06", "pregunta": "¿Cuántos clientes Premium nunca han comprado?", "tipo": "conteo", "ambigua": false, "respuesta": 0}

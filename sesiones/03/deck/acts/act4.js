@@ -71,7 +71,7 @@ WHERE c.segmento = 'Básico'
 <span class="dim">→ 231812.07</span></pre>
         </div>`,
       notes: `
-        <p class="dir">[Demo, no lab: correr yo en pantalla <span class="mono">score_prompt.py --prompt v2 --claude --runs 3</span> mientras predicen. Ellos lo corren de tarea.]</p>
+        <p class="dir">[Demo, no lab: correr yo en pantalla <span class="mono">score_prompt.py --prompt v2 --runs 3</span> mientras predicen. Ellos lo corren de tarea.]</p>
         <p>Predicción: cuatro ejemplos resueltos, 441 tokens más en cada llamada. ¿Cuánto sube la exactitud?</p>
         <p class="dir">[Esperar predicciones en el chat. Leer tres. Clic para ver el número.]</p>
         <p>Mis números, honestos: la exactitud no se movió. 67 y 67. Las claras ya estaban en cien.</p>
