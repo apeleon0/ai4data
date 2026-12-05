@@ -22,7 +22,7 @@
         <div class="fs">
           <ul class="bullets">
             <li>Preguntas con su SQL correcto, dentro del prompt. El modelo imita la forma.</li>
-            <li data-step="1"><b>Nunca del set dorado.</b> Un ejemplo que es una pregunta del examen es el <em>benchmaxxing</em> de la sesión 02: sube el número, no el sistema.</li>
+            <li data-step="1"><b>Nunca del set dorado.</b> Un ejemplo que es una pregunta del examen sube el número, no el sistema. Es la pregunta que el modelo "pudo haber visto" de la sesión 02, hecha en casa.</li>
             <li data-step="2"><b>Que cubran patrones:</b> un join, un filtro de fecha, un "sin IVA", un agrupado.</li>
             <li data-step="3"><b>Se pagan en cada llamada:</b> 441 tokens más.</li>
           </ul>
@@ -37,7 +37,7 @@
       notes: `
         <p>v2 agrega ejemplos resueltos: preguntas con su SQL correcto. El modelo imita la forma. Aquí uno de los cuatro: un join, un método, un filtro de mes.</p>
         <p class="dir">[Clic.]</p>
-        <p>Regla número uno: nunca del set dorado. Si meto en el prompt la pregunta del examen con su respuesta, el número sube y el sistema no mejoró. Es el benchmaxxing del sábado, hecho en casa.</p>
+        <p>Regla número uno: nunca del set dorado. Si meto en el prompt la pregunta del examen con su respuesta, el número sube y el sistema no mejoró. Es lo que dijimos del benchmark público el sábado: preguntas que el modelo pudo haber visto al entrenar. Aquí se lo enseñaría yo.</p>
         <p class="dir">[Clic.] Que cubran patrones, no preguntas.</p>
         <p class="dir">[Clic.] Y se pagan: 441 tokens más en cada llamada. ¿Valen la pena? Se mide; esta vez lo mido yo y ustedes predicen.</p>`,
     },
