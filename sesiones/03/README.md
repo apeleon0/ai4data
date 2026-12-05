@@ -3,7 +3,15 @@
 Módulo 2 · LLMs vía Chat y RAG para Datos.
 
 - **Para ti:** este README y `lab-prompts/`. `PLAN.md` es material del instructor.
-- Desde esta sesión usamos una API, no un modelo local. Pon en tu `.env` tu `ANTHROPIC_API_KEY` y los precios de Haiku 5.5 (`ANTHROPIC_PRECIO_ENTRADA=0.10`, `ANTHROPIC_PRECIO_SALIDA=0.50`, USD por millón de tokens) y corre con `--claude`. Con OpenAI: `OPENAI_API_KEY` y `--openai`.
+- Desde esta sesión usamos una API, no un modelo local, a través de OpenRouter. Pon esto en tu `.env` (precios de Haiku 5.5 en USD por millón de tokens) y corre sin `--claude`:
+  ```
+  LLM_BASE_URL=https://openrouter.ai/api/v1
+  LLM_MODEL=anthropic/claude-haiku-5.5
+  LLM_API_KEY=tu-llave
+  LLM_PRECIO_ENTRADA=0.10
+  LLM_PRECIO_SALIDA=0.50
+  ```
+  Con llave propia de Anthropic u OpenAI: `ANTHROPIC_API_KEY` y `--claude`, u `OPENAI_API_KEY` y `--openai`.
 - Todo se corre desde la raíz del repo con `uv run`, después de `git pull`.
 
 ## El caso crece
@@ -22,11 +30,11 @@ Cada versión es un archivo en `lab-prompts/prompts/`. Léelas en orden; cada un
 | `v3` | La regla de ambigüedad: si hay dos definiciones y la pregunta no dice cuál, pregunta |
 
 ```
-uv run sesiones/03/lab-prompts/score_prompt.py --prompt v0 --claude
+uv run sesiones/03/lab-prompts/score_prompt.py --prompt v0
 uv run sesiones/03/lab-prompts/score_prompt.py --prompt v1 --show
 uv run sesiones/03/lab-prompts/compare_prompts.py
 ```
-`--show` imprime el prompt ya rellenado y su tamaño. `--trace` imprime el SQL de cada respuesta. `--runs 3`, `--questions S09,S10`, `--model claude-sonnet-5-5`, `--golden ruta.jsonl` para medir contra otro set (el tuyo, con tus preguntas).
+`--show` imprime el prompt ya rellenado y su tamaño. `--trace` imprime el SQL de cada respuesta. `--runs 3`, `--questions S09,S10`, `--model anthropic/claude-sonnet-5.5 --price-in 2 --price-out 10`, `--golden ruta.jsonl` para medir contra otro set (el tuyo, con tus preguntas).
 
 **Antes de ver v3, escribe tu regla:** copia `v2.md` a `mio.md`, cambia el encabezado a `output: sql_or_ask` y agrega con tus palabras cuándo debe preguntar el modelo. Mídelo con `--prompt sesiones/03/lab-prompts/prompts/mio.md`.
 
